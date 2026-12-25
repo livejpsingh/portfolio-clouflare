@@ -1,0 +1,349 @@
+import { useState } from 'react';
+import { JvmLifecycleDiagram } from './components/diagrams/JvmLifecycleDiagram';
+import { L1L2CacheDiagram } from './components/diagrams/L1L2CacheDiagram';
+import { RagPipelineDiagram } from './components/diagrams/RagPipelineDiagram';
+import { CssFlavorLab } from './components/interactive/CssFlavorLab';
+import { DesignTradeoffCards } from './components/interactive/DesignTradeoffCards';
+import { JdbcVsHibernateCompare } from './components/interactive/JdbcVsHibernateCompare';
+import { MessagingMatrix } from './components/interactive/MessagingMatrix';
+import { ObservabilityLab } from './components/interactive/ObservabilityLab';
+import { PolyglotMatrix } from './components/interactive/PolyglotMatrix';
+import { PythonTrackSwitcher } from './components/interactive/PythonTrackSwitcher';
+import { SqlTuningCompare } from './components/interactive/SqlTuningCompare';
+import { AppShell } from './components/layout/AppShell';
+import { ZeroToProModule } from './components/tutorial/ZeroToProModule';
+import { developerProfile } from './data/profile';
+import { cssMultiFlavorModule } from './data/tutorials/cssMultiFlavor';
+import { dsaPatternsDesignModule } from './data/tutorials/dsaPatternsDesign';
+import { javaCoreAdvancedModule } from './data/tutorials/javaCoreAdvanced';
+import { jdbcHibernateModule } from './data/tutorials/jdbcHibernate';
+import { kafkaRabbitmqModule } from './data/tutorials/kafkaRabbitmq';
+import { observabilityStackModule } from './data/tutorials/observabilityStack';
+import { polyglotEcosystemModule } from './data/tutorials/polyglotEcosystem';
+import { pythonThreeAreasModule } from './data/tutorials/pythonThreeAreas';
+import { ragLlmAgentsModule } from './data/tutorials/ragLlmAgents';
+import { redisCachingModule } from './data/tutorials/redisCaching';
+import { sampleJavaModule } from './data/tutorials/sampleJava';
+import { sonarQualityGatesModule } from './data/tutorials/sonarQualityGates';
+import { sqlRelationalModule } from './data/tutorials/sqlRelational';
+import type { NavGroup } from './data/types';
+import { useProgress } from './hooks/useProgress';
+import { useTheme } from './hooks/useTheme';
+
+const navGroups: NavGroup[] = [
+  {
+    title: 'Overview',
+    items: [
+      { id: 'home', label: 'Home & Profile' },
+      { id: 'tracks', label: 'Phase 1–4 Roadmap' },
+      { id: 'experience', label: 'Experience Timeline' },
+    ],
+  },
+  {
+    title: 'Phase 1 · Programming',
+    items: [
+      { id: 'uow-1-1-java', label: 'Core & Advanced Java', badge: 'UoW-1.1' },
+      { id: 'uow-1-2-dsa', label: 'DSA & System Design', badge: 'UoW-1.2' },
+      { id: 'uow-1-3-python', label: 'Python (3 Areas)', badge: 'UoW-1.3' },
+      { id: 'uow-1-4-polyglot', label: 'Polyglot Matrix', badge: 'UoW-1.4' },
+    ],
+  },
+  {
+    title: 'Phase 2 · Data & Storage',
+    items: [
+      { id: 'uow-2-1-sql', label: 'SQL & Query Tuning', badge: 'UoW-2.1' },
+      { id: 'uow-2-2-jdbc-jpa', label: 'JDBC & Hibernate/JPA', badge: 'UoW-2.2' },
+      { id: 'uow-2-4-redis', label: 'Redis & L1/L2 Cache', badge: 'UoW-2.4' },
+    ],
+  },
+  {
+    title: 'Phase 3 · Backend & Messaging',
+    items: [{ id: 'uow-3-3-messaging', label: 'Kafka vs. RabbitMQ', badge: 'UoW-3.3' }],
+  },
+  {
+    title: 'Phase 4 · Frontend & CSS',
+    items: [{ id: 'uow-4-1-css', label: 'CSS Multi-Flavor Lab', badge: 'UoW-4.1' }],
+  },
+  {
+    title: 'Phase 5 · Observability & QA',
+    items: [
+      { id: 'uow-5-1-observability', label: 'Logs, Metrics & Traces', badge: 'UoW-5.1' },
+      { id: 'uow-5-2-sonarqube', label: 'SonarQube & Quality Gates', badge: 'UoW-5.2' },
+    ],
+  },
+  {
+    title: 'Phase 6 · AI & GenAI',
+    items: [{ id: 'uow-6-2-rag-llm', label: 'RAG, LLM & Agents', badge: 'UoW-6.2' }],
+  },
+  {
+    title: 'Phase 0 · Preview',
+    items: [{ id: 'sample-java-preview', label: 'Streams Engine Demo', badge: 'UoW-0.4' }],
+  },
+];
+
+const plannedTracks = [
+  {
+    phase: 'Phase 1 · UoW-1.1 → 1.4',
+    title: 'Programming & Polyglot Core',
+    description: 'Core/Advanced Java (JVM, GC, Concurrency), DSA/Patterns, Python 3-Area Switcher (Web/Data/DevOps), and Polyglot Matrix.',
+    tags: ['Java 17+', 'Python', 'Go', 'TypeScript', 'SQL'],
+  },
+  {
+    phase: 'Phase 2 · UoW-2.1 → 2.5',
+    title: 'Data, JDBC, Hibernate & Redis',
+    description: 'SQL query tuning, side-by-side JDBC vs. Hibernate/JPA, NoSQL/Vector selector, Redis + Caffeine L1/L2 caching, and Lakehouse.',
+    tags: ['SQL', 'JDBC', 'Hibernate', 'Redis', 'pgvector'],
+  },
+  {
+    phase: 'Phase 3 · UoW-3.1 → 3.4',
+    title: 'Backend, APIs & Messaging',
+    description: 'Spring Boot architecture, REST/GraphQL/gRPC comparison, Kafka vs. RabbitMQ vs. SQS, and Resilience4j failure playbooks.',
+    tags: ['Spring Boot', 'Kafka', 'RabbitMQ', 'Resilience4j'],
+  },
+  {
+    phase: 'Phase 4 · UoW-4.1 → 4.4',
+    title: 'Frontend & CSS Multi-Flavor Lab',
+    description: 'Live CSS Flavor Switcher (Vanilla CSS3, SCSS, Tailwind, Bootstrap, MUI tokens), React/Next.js, Angular/RxJS, and UX state.',
+    tags: ['React', 'Angular', 'CSS3', 'Tailwind', 'SCSS'],
+  },
+];
+
+export default function App() {
+  const { theme, toggleTheme } = useTheme();
+  const { isStageDone, toggleStageDone, completedStagesCount } = useProgress();
+  const [activeId, setActiveId] = useState('home');
+
+  return (
+    <AppShell
+      navGroups={navGroups}
+      activeId={activeId}
+      onSelectNav={setActiveId}
+      theme={theme}
+      onToggleTheme={toggleTheme}
+      completedCount={completedStagesCount}
+    >
+      <section className="hero" id="home">
+        <div className="hero-eyebrow">
+          <span className="hero-dot" aria-hidden="true" />
+          <span>{developerProfile.availability}</span>
+        </div>
+        <h1>
+          Engineering from <span className="gradient-text">Zero to Pro</span>
+        </h1>
+        <p className="hero-subtitle">
+          <strong>{developerProfile.name}</strong> — {developerProfile.title}.{' '}
+          {developerProfile.tagline}
+        </p>
+        <div className="hero-actions">
+          <a href="#uow-1-1-java" className="btn-primary">
+            Start UoW-1.1: Core &amp; Advanced Java →
+          </a>
+          <a href="#tracks" className="btn-secondary">
+            Explore Phase 1–4 Tracks
+          </a>
+        </div>
+        <div className="hero-meta">
+          <span>📍 {developerProfile.location}</span>
+          <span>✉ {developerProfile.email}</span>
+          {developerProfile.links.map((link) => (
+            <a key={link.label} href={link.url} target="_blank" rel="noreferrer">
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="tracks">
+        <div className="section-header">
+          <h2>Phased Deep-Dive Tracks</h2>
+          <p>Built manually one Unit of Work at a time with your approval</p>
+        </div>
+        <div className="card-grid">
+          {plannedTracks.map((track) => (
+            <div className="card" key={track.title}>
+              <span className="card-phase">{track.phase}</span>
+              <h3>{track.title}</h3>
+              <p>{track.description}</p>
+              <div className="chip-row">
+                {track.tags.map((tag) => (
+                  <span className="chip" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="phase-1-section">
+        <div className="section-header">
+          <h2>Phase 1 — Programming, CS &amp; Polyglot Core</h2>
+          <p>Progress is automatically saved in localStorage</p>
+        </div>
+        <ZeroToProModule
+          module={javaCoreAdvancedModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <JvmLifecycleDiagram />
+
+        <div style={{ height: '2rem' }} />
+
+        <ZeroToProModule
+          module={dsaPatternsDesignModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <DesignTradeoffCards />
+
+        <div style={{ height: '2rem' }} />
+
+        <ZeroToProModule
+          module={pythonThreeAreasModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <PythonTrackSwitcher />
+
+        <div style={{ height: '2rem' }} />
+
+        <ZeroToProModule
+          module={polyglotEcosystemModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <PolyglotMatrix />
+      </section>
+
+      <section className="section" id="phase-2-section">
+        <div className="section-header">
+          <h2>Phase 2 — Data, Storage, JDBC, Hibernate &amp; Redis</h2>
+          <p>Progress is automatically saved in localStorage</p>
+        </div>
+        <ZeroToProModule
+          module={sqlRelationalModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <SqlTuningCompare />
+
+        <div style={{ height: '2rem' }} />
+
+        <ZeroToProModule
+          module={jdbcHibernateModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <JdbcVsHibernateCompare />
+
+        <div style={{ height: '2rem' }} />
+
+        <ZeroToProModule
+          module={redisCachingModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <L1L2CacheDiagram />
+      </section>
+
+      <section className="section" id="phase-3-section">
+        <div className="section-header">
+          <h2>Phase 3 — Backend, APIs &amp; Messaging</h2>
+          <p>Progress is automatically saved in localStorage</p>
+        </div>
+        <ZeroToProModule
+          module={kafkaRabbitmqModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <MessagingMatrix />
+      </section>
+
+      <section className="section" id="phase-4-section">
+        <div className="section-header">
+          <h2>Phase 4 — Frontend &amp; CSS Multi-Flavor Lab</h2>
+          <p>Progress is automatically saved in localStorage</p>
+        </div>
+        <ZeroToProModule
+          module={cssMultiFlavorModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <CssFlavorLab />
+      </section>
+
+      <section className="section" id="phase-5-section">
+        <div className="section-header">
+          <h2>Phase 5 — Cloud, DevOps, Observability &amp; Quality Gates</h2>
+          <p>Progress is automatically saved in localStorage</p>
+        </div>
+        <ZeroToProModule
+          module={observabilityStackModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <ObservabilityLab />
+
+        <div style={{ height: '2rem' }} />
+
+        <ZeroToProModule
+          module={sonarQualityGatesModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+      </section>
+
+      <section className="section" id="phase-6-section">
+        <div className="section-header">
+          <h2>Phase 6 — AI, RAG, LLMs &amp; Agentic Workflows</h2>
+          <p>Progress is automatically saved in localStorage</p>
+        </div>
+        <ZeroToProModule
+          module={ragLlmAgentsModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+        <RagPipelineDiagram />
+      </section>
+
+      <section className="section" id="sample-preview">
+        <div className="section-header">
+          <h2>Phase 0 — Engine Preview (Streams)</h2>
+          <p>Reusable 5-stage Zero→Pro component verified in UoW-0.4</p>
+        </div>
+        <ZeroToProModule
+          module={sampleJavaModule}
+          isStageDone={isStageDone}
+          onToggleStageDone={toggleStageDone}
+        />
+      </section>
+
+      <section className="section" id="experience">
+        <div className="section-header">
+          <h2>Developer Experience Timeline</h2>
+          <p>Customize placeholder data anytime in src/data/profile.ts</p>
+        </div>
+        <div className="timeline">
+          {developerProfile.experience.map((exp) => (
+            <div className="timeline-item" key={exp.period}>
+              <div className="timeline-top">
+                <span className="timeline-role">{exp.role}</span>
+                <span className="timeline-period">{exp.period}</span>
+              </div>
+              <div className="timeline-company">{exp.company}</div>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                {exp.summary}
+              </p>
+              <ul>
+                {exp.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </AppShell>
+  );
+}
