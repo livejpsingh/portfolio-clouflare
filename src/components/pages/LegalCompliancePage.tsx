@@ -218,7 +218,7 @@ export function LegalCompliancePage({ onBack }: { onBack: () => void }) {
             ← Back to Zero → Pro Portfolio
           </button>
           <a href="#legal-17" className="btn-primary">
-            Jump to 31-Check Sign-Off Checklist →
+            Jump to {totalDeliveryItems}-Check Sign-Off Checklist →
           </a>
         </div>
       </div>
@@ -305,7 +305,9 @@ export function LegalCompliancePage({ onBack }: { onBack: () => void }) {
           <div className="legal-note">
             Copyright protects original expression rather than abstract ideas, mathematical concepts,
             functionality or algorithms as such. Copyright protection generally arises automatically
-            without registration.
+            without registration. Note: under <strong>Section 57</strong>, moral rights (authorship
+            &amp; integrity) can survive assignment, and corporate/work-made-for-hire duration rules
+            differ by country (e.g., US: 95 years from publication or 120 years from creation).
           </div>
         </div>
       </section>
@@ -328,10 +330,14 @@ export function LegalCompliancePage({ onBack }: { onBack: () => void }) {
             ))}
           </ul>
           <div className="legal-note warn">
-            <strong>Statutory Default Warning:</strong> Under Section 19, where the assignment
-            duration is not specified, the default is generally <strong>5 years</strong>. Where
-            territory is not specified, the default is <strong>India</strong>. Specify explicit
-            worldwide rights and perpetual/agreed duration for international delivery.
+            <strong>Statutory Default &amp; Lapse Warning (India &amp; US):</strong> Under India&apos;s{' '}
+            <strong>Section 19(4)</strong>, if the assignee does not exercise the rights within{' '}
+            <strong>1 year</strong>, the assignment may lapse unless expressly excluded. Under{' '}
+            <strong>Section 19(5)</strong>, unspecified duration defaults to <strong>5 years</strong>;
+            under <strong>Section 19(6)</strong>, unspecified territory defaults to{' '}
+            <strong>India</strong>. In the <strong>United States</strong>, custom contractor software
+            often does <em>not</em> automatically qualify as &ldquo;work made for hire&rdquo; —
+            include an explicit written <em>present assignment</em> clause for worldwide delivery.
           </div>
         </div>
       </section>
@@ -432,9 +438,21 @@ export function LegalCompliancePage({ onBack }: { onBack: () => void }) {
             rows={filterRows(ossLicenses, query)}
           />
 
-          <h3 style={{ margin: '1.25rem 0 0.6rem', fontSize: '0.96rem' }}>
-            9.1 Interactive Open-Source Compliance Audit ({ossCount}/{ossChecklistItems.length} completed)
-          </h3>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', margin: '1.25rem 0 0.6rem' }}>
+            <h3 style={{ margin: 0, fontSize: '0.96rem' }}>
+              9.1 Interactive Open-Source Compliance Audit ({ossCount}/{ossChecklistItems.length} completed)
+            </h3>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => {
+                setOssChecked({});
+                saveChecked(OSS_STORAGE_KEY, {});
+              }}
+            >
+              Reset OSS
+            </button>
+          </div>
           <div className="checklist-card">
             {ossChecklistItems.map((item) => {
               const checked = !!ossChecked[item];
@@ -517,8 +535,12 @@ export function LegalCompliancePage({ onBack }: { onBack: () => void }) {
         <div className="legal-section-body">
           <SimpleTable headers={['Risk Area', 'Required Review']} rows={filterRows(aiIpRisks, query)} />
           <div className="legal-note">
-            An enterprise AI development policy should define approved tools, human review,
-            confidential data handling, code scanning, and documentation of AI-assisted contributions.
+            <strong>Global AI Authorship Note:</strong> Under U.S. Copyright Office guidance and
+            similar rulings in several jurisdictions, purely AI-generated output without sufficient
+            human authorship is generally not copyrightable; protection applies only to human
+            creative selection, arrangement, or modification. An enterprise AI development policy
+            should define approved tools, human review, confidential data handling, code scanning,
+            indemnification conditions, and provenance logging.
           </div>
         </div>
       </section>
