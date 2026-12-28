@@ -35,6 +35,12 @@ const LegalCompliancePage = lazy(() =>
   })),
 );
 
+const FdeRoadmapPage = lazy(() =>
+  import('./components/pages/FdeRoadmapPage').then((m) => ({
+    default: m.FdeRoadmapPage,
+  })),
+);
+
 const navGroups: NavGroup[] = [
   {
     title: 'Overview',
@@ -81,8 +87,37 @@ const navGroups: NavGroup[] = [
     items: [{ id: 'uow-6-2-rag-llm', label: 'RAG, LLM & Agents', badge: 'UoW-6.2' }],
   },
   {
-    title: 'Compliance & Governance',
-    items: [{ id: 'legal-compliance', label: 'IP & Legal Compliance', badge: 'Guide' }],
+    title: 'Career & Governance',
+    items: [
+      { id: 'fde-roadmap', label: 'Full Stack → FDE', badge: '6-Mo' },
+      { id: 'legal-compliance', label: 'IP & Legal Compliance', badge: 'Guide' },
+    ],
+  },
+];
+
+const fdeNavGroups: NavGroup[] = [
+  {
+    title: 'Switch View',
+    items: [{ id: 'back-portfolio', label: '← Back to Portfolio' }],
+  },
+  {
+    title: 'FDE Transition Roadmap',
+    items: [
+      { id: 'fde-architecture', label: '1. Skill Architecture' },
+      { id: 'fde-timeline', label: '2. 6-Month Timeline' },
+      { id: 'fde-phase-1', label: 'Phase 1 · Backend', badge: 'M1' },
+      { id: 'fde-phase-2', label: 'Phase 2 · AI & LLM', badge: 'M2' },
+      { id: 'fde-phase-3', label: 'Phase 3 · Data & APIs', badge: 'M3' },
+      { id: 'fde-phase-4', label: 'Phase 4 · Cloud & Sec', badge: 'M4' },
+      { id: 'fde-phase-5', label: 'Phase 5 · Business & ROI', badge: 'M5' },
+      { id: 'fde-phase-6', label: 'Phase 6 · Capstone', badge: 'M6' },
+      { id: 'fde-stack', label: '3. Tech Stack' },
+      { id: 'fde-depth', label: '4. Knowledge Depth' },
+      { id: 'fde-schedule', label: '5. Weekly Schedule' },
+      { id: 'fde-checklist', label: '6. Readiness (15)', badge: 'Live' },
+      { id: 'fde-interview', label: '7. Interview Prep' },
+      { id: 'fde-career', label: '8. Career Path' },
+    ],
   },
 ];
 
@@ -165,26 +200,30 @@ const trackCards = [
   },
 ];
 
-type PageView = 'portfolio' | 'legal';
+type PageView = 'portfolio' | 'fde' | 'legal';
 
 function getInitialPage(): PageView {
   if (typeof window === 'undefined') return 'portfolio';
-  return window.location.hash.startsWith('#legal') ? 'legal' : 'portfolio';
+  if (window.location.hash.startsWith('#legal')) return 'legal';
+  if (window.location.hash.startsWith('#fde')) return 'fde';
+  return 'portfolio';
 }
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { isStageDone, toggleStageDone, completedStagesCount } = useProgress();
   const [page, setPage] = useState<PageView>(getInitialPage);
-  const [activeId, setActiveId] = useState(() =>
-    getInitialPage() === 'legal' ? 'legal-1' : 'home',
-  );
+  const [activeId, setActiveId] = useState(() => {
+    const initial = getInitialPage();
+    if (initial === 'legal') return 'legal-1';
+    if (initial === 'fde') return 'fde-architecture';
+    return 'home';
+  });
 
   useEffect(() => {
     const onHash = () => {
-      if (window.location.hash.startsWith('#legal')) {
-        setPage('legal');
-      }
+      if (window.location.hash.startsWith('#legal')) setPage('legal');
+      else if (window.location.hash.startsWith('#fde')) setPage('fde');
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -192,14 +231,21 @@ export default function App() {
 
   const switchPage = (next: PageView) => {
     setPage(next);
-    window.location.hash = next === 'legal' ? '#legal-compliance' : '#home';
-    setActiveId(next === 'legal' ? 'legal-1' : 'home');
+    window.location.hash =
+      next === 'legal' ? '#legal-compliance' : next === 'fde' ? '#fde-roadmap' : '#home';
+    setActiveId(
+      next === 'legal' ? 'legal-1' : next === 'fde' ? 'fde-architecture' : 'home',
+    );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectNav = (id: string) => {
     if (id === 'legal-compliance') {
       switchPage('legal');
+      return;
+    }
+    if (id === 'fde-roadmap') {
+      switchPage('fde');
       return;
     }
     if (id === 'back-portfolio') {
@@ -223,6 +269,15 @@ export default function App() {
       <button
         type="button"
         role="tab"
+        aria-selected={page === 'fde'}
+        className={`page-switch-btn ${page === 'fde' ? 'active' : ''}`}
+        onClick={() => switchPage('fde')}
+      >
+        FDE Roadmap
+      </button>
+      <button
+        type="button"
+        role="tab"
         aria-selected={page === 'legal'}
         className={`page-switch-btn ${page === 'legal' ? 'active' : ''}`}
         onClick={() => switchPage('legal')}
@@ -234,7 +289,9 @@ export default function App() {
 
   return (
     <AppShell
-      navGroups={page === 'legal' ? legalNavGroups : navGroups}
+      navGroups={
+        page === 'legal' ? legalNavGroups : page === 'fde' ? fdeNavGroups : navGroups
+      }
       activeId={activeId}
       onSelectNav={handleSelectNav}
       theme={theme}
@@ -251,6 +308,16 @@ export default function App() {
           }
         >
           <LegalCompliancePage onBack={() => switchPage('portfolio')} />
+        </Suspense>
+      ) : page === 'fde' ? (
+        <Suspense
+          fallback={
+            <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
+              Loading Full Stack → FDE Roadmap…
+            </div>
+          }
+        >
+          <FdeRoadmapPage onBack={() => switchPage('portfolio')} />
         </Suspense>
       ) : (
         <>
