@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { JvmLifecycleDiagram } from './components/diagrams/JvmLifecycleDiagram';
 import { L1L2CacheDiagram } from './components/diagrams/L1L2CacheDiagram';
 import { RagPipelineDiagram } from './components/diagrams/RagPipelineDiagram';
@@ -11,6 +11,7 @@ import { PolyglotMatrix } from './components/interactive/PolyglotMatrix';
 import { PythonTrackSwitcher } from './components/interactive/PythonTrackSwitcher';
 import { SqlTuningCompare } from './components/interactive/SqlTuningCompare';
 import { AppShell } from './components/layout/AppShell';
+import { LegalCompliancePage } from './components/pages/LegalCompliancePage';
 import { ZeroToProModule } from './components/tutorial/ZeroToProModule';
 import { developerProfile } from './data/profile';
 import { cssMultiFlavorModule } from './data/tutorials/cssMultiFlavor';
@@ -79,6 +80,43 @@ const navGroups: NavGroup[] = [
     title: 'Phase 0 · Preview',
     items: [{ id: 'sample-java-preview', label: 'Streams Engine Demo', badge: 'UoW-0.4' }],
   },
+  {
+    title: 'Compliance & Governance',
+    items: [{ id: 'legal-compliance', label: 'IP & Legal Compliance', badge: 'Guide' }],
+  },
+];
+
+const legalNavGroups: NavGroup[] = [
+  {
+    title: 'Switch View',
+    items: [{ id: 'back-portfolio', label: '← Back to Portfolio' }],
+  },
+  {
+    title: 'Legal & IP Handbook',
+    items: [
+      { id: 'legal-1', label: '1. IP Types' },
+      { id: 'legal-2', label: '2. Indian Laws' },
+      { id: 'legal-3', label: '3. Copyright Act 1957' },
+      { id: 'legal-4', label: '4. Ownership & Sec 18/19' },
+      { id: 'legal-5', label: '5. SDLC Framework' },
+      { id: 'legal-6', label: '6. Contract Register' },
+      { id: 'legal-7', label: '7. Review Clauses' },
+      { id: 'legal-8', label: '8. Background vs Foreground' },
+      { id: 'legal-9', label: '9. OSS Licensing' },
+      { id: 'legal-10', label: '10. Patents Act' },
+      { id: 'legal-12', label: '12. Global IP Laws' },
+      { id: 'legal-13', label: '13. Data & Cyber Laws' },
+      { id: 'legal-14', label: '14. AI-Generated Code' },
+      { id: 'legal-15', label: '15. Indian Legal Cases' },
+      { id: 'legal-16', label: '16. Liability & Sec 63B' },
+      { id: 'legal-17', label: '17. 31-Check Sign-Off', badge: 'Live' },
+      { id: 'legal-18', label: '18. RACI Matrix' },
+      { id: 'legal-19', label: '19. Standards' },
+      { id: 'legal-20', label: '20. Governance Docs' },
+      { id: 'legal-21', label: '21. Official Sources' },
+      { id: 'legal-22', label: '22. Master Framework' },
+    ],
+  },
 ];
 
 const plannedTracks = [
@@ -108,20 +146,87 @@ const plannedTracks = [
   },
 ];
 
+type PageView = 'portfolio' | 'legal';
+
+function getInitialPage(): PageView {
+  if (typeof window === 'undefined') return 'portfolio';
+  return window.location.hash.startsWith('#legal') ? 'legal' : 'portfolio';
+}
+
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { isStageDone, toggleStageDone, completedStagesCount } = useProgress();
-  const [activeId, setActiveId] = useState('home');
+  const [page, setPage] = useState<PageView>(getInitialPage);
+  const [activeId, setActiveId] = useState(() =>
+    getInitialPage() === 'legal' ? 'legal-1' : 'home',
+  );
+
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash.startsWith('#legal')) {
+        setPage('legal');
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const switchPage = (next: PageView) => {
+    setPage(next);
+    window.location.hash = next === 'legal' ? '#legal-compliance' : '#home';
+    setActiveId(next === 'legal' ? 'legal-1' : 'home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectNav = (id: string) => {
+    if (id === 'legal-compliance') {
+      switchPage('legal');
+      return;
+    }
+    if (id === 'back-portfolio') {
+      switchPage('portfolio');
+      return;
+    }
+    setActiveId(id);
+  };
+
+  const headerSwitcher = (
+    <div className="page-switch-bar" role="tablist" aria-label="View switcher">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={page === 'portfolio'}
+        className={`page-switch-btn ${page === 'portfolio' ? 'active' : ''}`}
+        onClick={() => switchPage('portfolio')}
+      >
+        Portfolio
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={page === 'legal'}
+        className={`page-switch-btn ${page === 'legal' ? 'active' : ''}`}
+        onClick={() => switchPage('legal')}
+      >
+        IP &amp; Legal
+      </button>
+    </div>
+  );
 
   return (
     <AppShell
-      navGroups={navGroups}
+      navGroups={page === 'legal' ? legalNavGroups : navGroups}
       activeId={activeId}
-      onSelectNav={setActiveId}
+      onSelectNav={handleSelectNav}
       theme={theme}
       onToggleTheme={toggleTheme}
       completedCount={completedStagesCount}
+      headerCenter={headerSwitcher}
     >
+      {page === 'legal' ? (
+        <LegalCompliancePage onBack={() => switchPage('portfolio')} />
+      ) : (
+        <>
       <section className="hero" id="home">
         <div className="hero-eyebrow">
           <span className="hero-dot" aria-hidden="true" />
@@ -138,9 +243,9 @@ export default function App() {
           <a href="#uow-1-1-java" className="btn-primary">
             Start UoW-1.1: Core &amp; Advanced Java →
           </a>
-          <a href="#tracks" className="btn-secondary">
-            Explore Phase 1–4 Tracks
-          </a>
+          <button type="button" className="btn-secondary" onClick={() => switchPage('legal')}>
+            IP &amp; Legal Compliance Guide
+          </button>
         </div>
         <div className="hero-meta">
           <span>📍 {developerProfile.location}</span>
@@ -344,6 +449,8 @@ export default function App() {
           ))}
         </div>
       </section>
+        </>
+      )}
     </AppShell>
   );
 }

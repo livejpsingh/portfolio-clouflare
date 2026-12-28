@@ -10,6 +10,7 @@ interface AppShellProps {
   theme: Theme;
   onToggleTheme: () => void;
   completedCount: number;
+  headerCenter?: ReactNode;
   children: ReactNode;
 }
 
@@ -20,6 +21,7 @@ export function AppShell({
   theme,
   onToggleTheme,
   completedCount,
+  headerCenter,
   children,
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -74,6 +76,7 @@ export function AppShell({
         </div>
 
         <div className="topbar-right">
+          {headerCenter}
           <div className="progress-pill" title="Completed tutorial stages saved in localStorage">
             <strong>{completedCount}</strong>
             <span className="progress-label">stages done</span>
