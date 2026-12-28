@@ -129,8 +129,8 @@ export function AppShell({
 
       <footer className="footer">
         <p>
-          {developerProfile.name} · {developerProfile.title} · Built as a static Cloudflare Pages
-          handbook (Vite + React + TypeScript).
+          {developerProfile.name} · {developerProfile.title} · Built as a static Cloudflare
+          Workers handbook (Vite + React + TypeScript).
         </p>
       </footer>
     </div>

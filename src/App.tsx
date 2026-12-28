@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { JvmLifecycleDiagram } from './components/diagrams/JvmLifecycleDiagram';
 import { L1L2CacheDiagram } from './components/diagrams/L1L2CacheDiagram';
 import { RagPipelineDiagram } from './components/diagrams/RagPipelineDiagram';
@@ -11,7 +11,6 @@ import { PolyglotMatrix } from './components/interactive/PolyglotMatrix';
 import { PythonTrackSwitcher } from './components/interactive/PythonTrackSwitcher';
 import { SqlTuningCompare } from './components/interactive/SqlTuningCompare';
 import { AppShell } from './components/layout/AppShell';
-import { LegalCompliancePage } from './components/pages/LegalCompliancePage';
 import { ZeroToProModule } from './components/tutorial/ZeroToProModule';
 import { developerProfile } from './data/profile';
 import { cssMultiFlavorModule } from './data/tutorials/cssMultiFlavor';
@@ -24,19 +23,24 @@ import { polyglotEcosystemModule } from './data/tutorials/polyglotEcosystem';
 import { pythonThreeAreasModule } from './data/tutorials/pythonThreeAreas';
 import { ragLlmAgentsModule } from './data/tutorials/ragLlmAgents';
 import { redisCachingModule } from './data/tutorials/redisCaching';
-import { sampleJavaModule } from './data/tutorials/sampleJava';
 import { sonarQualityGatesModule } from './data/tutorials/sonarQualityGates';
 import { sqlRelationalModule } from './data/tutorials/sqlRelational';
 import type { NavGroup } from './data/types';
 import { useProgress } from './hooks/useProgress';
 import { useTheme } from './hooks/useTheme';
 
+const LegalCompliancePage = lazy(() =>
+  import('./components/pages/LegalCompliancePage').then((m) => ({
+    default: m.LegalCompliancePage,
+  })),
+);
+
 const navGroups: NavGroup[] = [
   {
     title: 'Overview',
     items: [
       { id: 'home', label: 'Home & Profile' },
-      { id: 'tracks', label: 'Phase 1–4 Roadmap' },
+      { id: 'tracks', label: 'Engineering Tracks' },
       { id: 'experience', label: 'Experience Timeline' },
     ],
   },
@@ -75,10 +79,6 @@ const navGroups: NavGroup[] = [
   {
     title: 'Phase 6 · AI & GenAI',
     items: [{ id: 'uow-6-2-rag-llm', label: 'RAG, LLM & Agents', badge: 'UoW-6.2' }],
-  },
-  {
-    title: 'Phase 0 · Preview',
-    items: [{ id: 'sample-java-preview', label: 'Streams Engine Demo', badge: 'UoW-0.4' }],
   },
   {
     title: 'Compliance & Governance',
@@ -120,30 +120,48 @@ const legalNavGroups: NavGroup[] = [
   },
 ];
 
-const plannedTracks = [
+const trackCards = [
   {
+    href: '#phase-1-section',
     phase: 'Phase 1 · UoW-1.1 → 1.4',
     title: 'Programming & Polyglot Core',
     description: 'Core/Advanced Java (JVM, GC, Concurrency), DSA/Patterns, Python 3-Area Switcher (Web/Data/DevOps), and Polyglot Matrix.',
     tags: ['Java 17+', 'Python', 'Go', 'TypeScript', 'SQL'],
   },
   {
-    phase: 'Phase 2 · UoW-2.1 → 2.5',
+    href: '#phase-2-section',
+    phase: 'Phase 2 · UoW-2.1, 2.2, 2.4',
     title: 'Data, JDBC, Hibernate & Redis',
-    description: 'SQL query tuning, side-by-side JDBC vs. Hibernate/JPA, NoSQL/Vector selector, Redis + Caffeine L1/L2 caching, and Lakehouse.',
-    tags: ['SQL', 'JDBC', 'Hibernate', 'Redis', 'pgvector'],
+    description: 'SQL query tuning lab, side-by-side JDBC vs. Hibernate/JPA walkthrough, and Redis + Caffeine L1/L2 caching flow.',
+    tags: ['SQL', 'JDBC', 'Hibernate', 'Redis', 'Caffeine'],
   },
   {
-    phase: 'Phase 3 · UoW-3.1 → 3.4',
+    href: '#phase-3-section',
+    phase: 'Phase 3 · UoW-3.3',
     title: 'Backend, APIs & Messaging',
-    description: 'Spring Boot architecture, REST/GraphQL/gRPC comparison, Kafka vs. RabbitMQ vs. SQS, and Resilience4j failure playbooks.',
-    tags: ['Spring Boot', 'Kafka', 'RabbitMQ', 'Resilience4j'],
+    description: 'Apache Kafka vs. RabbitMQ vs. AWS SQS & Azure Service Bus architecture diagram and decision matrix.',
+    tags: ['Kafka', 'RabbitMQ', 'AWS SQS', 'Outbox'],
   },
   {
-    phase: 'Phase 4 · UoW-4.1 → 4.4',
+    href: '#phase-4-section',
+    phase: 'Phase 4 · UoW-4.1',
     title: 'Frontend & CSS Multi-Flavor Lab',
-    description: 'Live CSS Flavor Switcher (Vanilla CSS3, SCSS, Tailwind, Bootstrap, MUI tokens), React/Next.js, Angular/RxJS, and UX state.',
-    tags: ['React', 'Angular', 'CSS3', 'Tailwind', 'SCSS'],
+    description: 'Live interactive card switcher comparing Vanilla CSS3, SCSS, Tailwind CSS, Bootstrap 5, and Material UI tokens.',
+    tags: ['CSS3', 'SCSS', 'Tailwind', 'Bootstrap', 'MUI'],
+  },
+  {
+    href: '#phase-5-section',
+    phase: 'Phase 5 · UoW-5.1 & 5.2',
+    title: 'Observability & Quality Gates',
+    description: '3 Pillars lab (PromQL, Splunk SPL, OpenTelemetry), SonarQube quality gates, testing pyramid, Trivy & Snyk.',
+    tags: ['Prometheus', 'Grafana', 'Splunk', 'SonarQube'],
+  },
+  {
+    href: '#phase-6-section',
+    phase: 'Phase 6 · UoW-6.2',
+    title: 'AI, RAG, LLMs & Agents',
+    description: 'End-to-end RAG indexing and query pipeline, hybrid search, MCP tool surfaces, and Responsible AI guardrails.',
+    tags: ['RAG', 'LLM', 'pgvector', 'LangGraph', 'MCP'],
   },
 ];
 
@@ -225,7 +243,15 @@ export default function App() {
       headerCenter={headerSwitcher}
     >
       {page === 'legal' ? (
-        <LegalCompliancePage onBack={() => switchPage('portfolio')} />
+        <Suspense
+          fallback={
+            <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
+              Loading IP &amp; Legal Compliance Handbook…
+            </div>
+          }
+        >
+          <LegalCompliancePage onBack={() => switchPage('portfolio')} />
+        </Suspense>
       ) : (
         <>
       <section className="hero" id="home">
@@ -261,12 +287,17 @@ export default function App() {
 
       <section className="section" id="tracks">
         <div className="section-header">
-          <h2>Phased Deep-Dive Tracks</h2>
-          <p>Built manually one Unit of Work at a time with your approval</p>
+          <h2>Zero → Pro Engineering Tracks</h2>
+          <p>Jump directly to any deep-dive module, lab, or architecture diagram</p>
         </div>
         <div className="card-grid">
-          {plannedTracks.map((track) => (
-            <div className="card" key={track.title}>
+          {trackCards.map((track) => (
+            <a
+              className="card"
+              key={track.title}
+              href={track.href}
+              style={{ color: 'inherit', display: 'block' }}
+            >
               <span className="card-phase">{track.phase}</span>
               <h3>{track.title}</h3>
               <p>{track.description}</p>
@@ -277,7 +308,7 @@ export default function App() {
                   </span>
                 ))}
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -413,22 +444,10 @@ export default function App() {
         <RagPipelineDiagram />
       </section>
 
-      <section className="section" id="sample-preview">
-        <div className="section-header">
-          <h2>Phase 0 — Engine Preview (Streams)</h2>
-          <p>Reusable 5-stage Zero→Pro component verified in UoW-0.4</p>
-        </div>
-        <ZeroToProModule
-          module={sampleJavaModule}
-          isStageDone={isStageDone}
-          onToggleStageDone={toggleStageDone}
-        />
-      </section>
-
       <section className="section" id="experience">
         <div className="section-header">
           <h2>Developer Experience Timeline</h2>
-          <p>Customize placeholder data anytime in src/data/profile.ts</p>
+          <p>Engineering delivery, architecture leadership, and production ownership</p>
         </div>
         <div className="timeline">
           {developerProfile.experience.map((exp) => (

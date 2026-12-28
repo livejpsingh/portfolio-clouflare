@@ -36,11 +36,10 @@ export const developerProfile: DeveloperProfile = {
   bio: 'Full-stack engineer and architect specializing in Java, Spring Boot, SQL/JDBC/Hibernate, Python, React, Angular, distributed messaging (Kafka/RabbitMQ), cloud observability, and practical GenAI/RAG systems.',
   location: 'Global / Remote',
   availability: 'Open to architecture reviews & senior engineering roles',
-  email: 'hello@example.com',
+  email: 'livejpsingh@gmail.com',
   links: [
-    { label: 'GitHub', url: 'https://github.com/your-username' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/your-username' },
-    { label: 'Portfolio', url: 'https://your-domain.pages.dev' },
+    { label: 'GitHub', url: 'https://github.com/livejpsingh' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/09jps/' },
   ],
   experience: [
     {

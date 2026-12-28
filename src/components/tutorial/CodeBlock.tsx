@@ -6,15 +6,16 @@ interface CodeBlockProps {
 }
 
 export function CodeBlock({ snippet }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(snippet.code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      setCopyState('copied');
+      window.setTimeout(() => setCopyState('idle'), 1600);
     } catch {
-      setCopied(false);
+      setCopyState('failed');
+      window.setTimeout(() => setCopyState('idle'), 2000);
     }
   };
 
@@ -30,7 +31,7 @@ export function CodeBlock({ snippet }: CodeBlockProps) {
             onClick={handleCopy}
             aria-label={`Copy ${snippet.title}`}
           >
-            {copied ? 'Copied!' : 'Copy'}
+            {copyState === 'copied' ? 'Copied!' : copyState === 'failed' ? 'Copy failed' : 'Copy'}
           </button>
         </div>
       </div>
