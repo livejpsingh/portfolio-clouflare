@@ -32,7 +32,7 @@ export interface DomainSubject {
 
 export const tier1Subjects: DomainSubject[] = [
   {
-    num: '#25',
+    num: '01',
     subject: 'Pharmaceutical Informatics & AI',
     tier: 'tier1',
     why: 'Your #1 core domain. Bridges clinical pharmacy with APIs, interoperability, and AI.',
@@ -40,7 +40,7 @@ export const tier1Subjects: DomainSubject[] = [
       'Standards: HL7 FHIR (MedicationRequest, MedicationDispense, Patient), NCPDP SCRIPT (e-prescribing), NDC, RxNorm, SNOMED CT, ICD-10-CM. AI: BioNLP/RAG for clinical guidelines, automated prior authorization, and drug-interaction LLM guardrails.',
   },
   {
-    num: '#17',
+    num: '02',
     subject: 'Pharmacy Law & FDA Regulatory',
     tier: 'tier1',
     why: 'Defines non-negotiable access controls, encryption, and audit trails.',
@@ -48,7 +48,7 @@ export const tier1Subjects: DomainSubject[] = [
       'US: HIPAA (PHI encryption, RBAC, audit logging), 21 CFR Part 11 (e-signatures, immutable audit trails), DEA Controlled Substances (Schedule II–V, EPCS 2FA signing), NPI & DEA validation, DSCSA track-and-trace serialization. India/Global: CDSCO, ABDM, GDPR.',
   },
   {
-    num: '#18',
+    num: '03',
     subject: 'Pharmacovigilance (Drug Safety)',
     tier: 'tier1',
     why: 'High-volume workflow software for adverse event (AE) intake and signal detection.',
@@ -56,7 +56,7 @@ export const tier1Subjects: DomainSubject[] = [
       'Workflows: AE / SAE intake, triage, duplicate detection, follow-up. Standards: MedDRA coding hierarchy, E2B(R3) XML reporting to FDA FAERS / EMA EudraVigilance, signal detection (proportional reporting ratios).',
   },
   {
-    num: '#20',
+    num: '04',
     subject: 'Quality Assurance (GxP / CSV)',
     tier: 'tier1',
     why: 'Determines how you write tests, manage CI/CD, and deploy regulated code.',
@@ -64,7 +64,7 @@ export const tier1Subjects: DomainSubject[] = [
       'Frameworks: GxP (GMP, GCP, GLP), CSV & CSA (Computer Software Assurance), GAMP 5. SDLC Controls: IQ/OQ/PQ qualification, strict change control, Requirement Traceability Matrices (RTM), and release sign-offs.',
   },
   {
-    num: '#22',
+    num: '05',
     subject: 'Pharmacoeconomics / HEOR',
     tier: 'tier1',
     why: 'Drives PBM billing, insurance claims, formulary tiers, and cross-sell logic.',
@@ -72,7 +72,7 @@ export const tier1Subjects: DomainSubject[] = [
       'Billing: Prior Authorization (PA), Step Therapy, Quantity Limits, Tiered Formularies (Tier 1–4 copays/coinsurance), deductible tracking, Days Supply. Analytics: RWE, claims adjudication, QALY, cost-effectiveness modeling.',
   },
   {
-    num: '#8',
+    num: '06',
     subject: 'Pharmacology',
     tier: 'tier1',
     why: 'Powers Clinical Decision Support (CDS) and safety-check engines.',
@@ -80,7 +80,7 @@ export const tier1Subjects: DomainSubject[] = [
       'Rule-Engine Triggers: Mechanism of Action (high level), therapeutic classes, Drug-Drug Interactions (DDI), Drug-Allergy cross-reactivity, contraindications, black box warnings, and duplicate therapy checks.',
   },
   {
-    num: '#16',
+    num: '07',
     subject: 'Pharmacotherapy',
     tier: 'tier1',
     why: 'Maps diagnoses to valid treatment protocols and dosing validation.',
@@ -91,49 +91,49 @@ export const tier1Subjects: DomainSubject[] = [
 
 export const tier2Subjects: DomainSubject[] = [
   {
-    num: '#24',
+    num: '08',
     subject: 'Pharmaceutical Management',
     tier: 'tier2',
     keyPoints:
       'Inventory & supply chain: FIFO/FEFO (First-Expired, First-Out), lot/batch expiry tracking, cold-chain IoT temperature alerts, reorder thresholds, and fulfillment SLAs.',
   },
   {
-    num: '#21',
+    num: '09',
     subject: 'Biostatistics',
     tier: 'tier2',
     keyPoints:
       'Dashboard & ML metrics: p-values, confidence intervals, odds ratios/relative risk, sensitivity vs. specificity (tuning AI alerts to avoid fatigue), Kaplan-Meier curves, CDISC (SDTM, ADaM).',
   },
   {
-    num: '#11',
+    num: '10',
     subject: 'Pharmacokinetics (PK)',
     tier: 'tier2',
     keyPoints:
       'ADME: half-life (t₁/₂), bioavailability, steady state, and renal/hepatic dosing adjustments (e.g., triggering alerts when eGFR/creatinine clearance drops).',
   },
   {
-    num: '#15',
+    num: '11',
     subject: 'Pharmacogenomics (PGx)',
     tier: 'tier2',
     keyPoints:
       'Precision medicine: mapping genetic biomarkers/variants (e.g., CYP2D6 poor metabolizers) to drug efficacy or toxicity flags inside EHR/CDS systems.',
   },
   {
-    num: '#9',
+    num: '12',
     subject: 'Pharmaceutics',
     tier: 'tier2',
     keyPoints:
       'Product data modeling: dosage forms (tablet, capsule, IV, ER), routes (PO, IV, SC, topical), strengths, and unit conversions (mg, mcg, mL, IU) to prevent 10×/1000× dosing bugs.',
   },
   {
-    num: '#19',
+    num: '13',
     subject: 'Industrial Pharmacy',
     tier: 'tier2',
     keyPoints:
       'Manufacturing IT: MES, eBMR (electronic Batch Manufacturing Records), batch genealogy, deviation/CAPA workflows, and serialization packaging lines.',
   },
   {
-    num: '#12',
+    num: '14',
     subject: 'Toxicology',
     tier: 'tier2',
     keyPoints:
@@ -142,27 +142,27 @@ export const tier2Subjects: DomainSubject[] = [
 ];
 
 export const excludedAcademicSummary = [
-  'Organic Chemistry (#5), Medicinal Chemistry (#7), Pharmacognosy (#13) — wet-lab / R&D botany, zero day-to-day ROI for pharmacy portals or enterprise AI delivery.',
-  'Anatomy (#1), Physiology (#2), Pathophysiology (#3), Biochemistry (#4), Microbiology (#6), Analysis (#10), Biotech (#14), Research Methodology (#23) — basic terminology/lab-code literacy only when reading JSON payloads or lab panels.',
+  'Organic Chemistry, Medicinal Chemistry, and Pharmacognosy — wet-lab / R&D botany, zero day-to-day ROI for pharmacy portals or enterprise AI delivery.',
+  'Anatomy, Physiology, Pathophysiology, Biochemistry, Microbiology, Pharmaceutical Analysis, Biotech, and Research Methodology — basic terminology/lab-code literacy only when reading JSON payloads or lab panels.',
   'University admissions, tuition comparisons & academic exam posters — removed to keep this page strictly focused on FDE product-to-delivery execution.',
 ];
 
 export const domainExecutionPath = [
   {
     step: '01',
-    title: 'Lock Down Data Standards (#25)',
+    title: 'Lock Down Data Standards (01)',
     detail:
       'Map Patient → Condition (ICD-10) → MedicationRequest (RxNorm/NDC) → Prior Auth / Claim (HEOR) → MedicationDispense (FEFO/DSCSA).',
   },
   {
     step: '02',
-    title: 'Master the Guardrails (#17, #18, #20)',
+    title: 'Master the Guardrails (02, 03, 04)',
     detail:
       'Build HIPAA, 21 CFR Part 11, and GxP/CSV compliant APIs: immutable audit trails, e-signatures, RBAC, and DEA/NPI validation.',
   },
   {
     step: '03',
-    title: 'Deliver Clinical & Business AI (#8, #11, #16, #22)',
+    title: 'Deliver Clinical & Business AI (05, 06, 07, 10)',
     detail:
       'Implement decision tables, DDI severity engines, renal dosing checks, adherence (PDC), and measurable ROI reporting.',
   },
