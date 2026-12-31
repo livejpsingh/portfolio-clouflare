@@ -1,4 +1,4 @@
-﻿# Medical Device Regulation: Device Safety & Compliance
+# Medical Device Regulation: Device Safety & Compliance
 
 A practical, United States-focused reference for a medical-device business combining pharmacy, engineering, quality, clinical operations, and law. It covers FDA market access, manufacturing quality, distribution, pharmacy/device-user-facility workflows, reporting, and postmarket controls.
 

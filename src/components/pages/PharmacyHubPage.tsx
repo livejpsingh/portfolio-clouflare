@@ -14,6 +14,18 @@ import {
   type SpecialtyGroup,
 } from '../../data/pharmacyHub';
 
+const rawDocsGlob = import.meta.glob('../../data/pharmacyDocs/**/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const pharmacyDocsMap: Record<string, string> = {};
+for (const [key, content] of Object.entries(rawDocsGlob)) {
+  const normalized = '/pharmacy/' + key.replace(/^.*\/pharmacyDocs\//, '').replace(/\\/g, '/');
+  pharmacyDocsMap[normalized] = content;
+}
+
 interface GuideState {
   title: string;
   mdPath: string;
@@ -113,63 +125,46 @@ export function PharmacyHubPage({ onBack }: { onBack: () => void }) {
 
   useEffect(() => {
     if (!guide || guide.status !== 'loading') return;
-    let cancelled = false;
-    fetch(encodeURI(guide.mdPath))
-      .then((res) => {
-        if (!res.ok) throw new Error('Unable to load guide.');
-        return res.text();
-      })
-      .then((md) => {
-        const parsed = marked.parse(md.replace(/^\uFEFF/, ''), { async: false });
-        const rawHtml = typeof parsed === 'string' ? parsed : '';
-        const template = document.createElement('template');
-        template.innerHTML = DOMPurify.sanitize(rawHtml);
+    const rawSource = pharmacyDocsMap[guide.mdPath];
+    if (!rawSource) {
+      setGuide((prev) => (prev ? { ...prev, status: 'error', html: '' } : null));
+      return;
+    }
 
-        const baseUrl = new URL(guide.mdPath, window.location.origin);
-        for (const anchor of template.content.querySelectorAll('a[href]')) {
-          const href = anchor.getAttribute('href');
-          if (!href || href.startsWith('#')) continue;
-          if (/^https?:\/\//i.test(href) || /^mailto:/i.test(href)) {
-            anchor.setAttribute('target', '_blank');
-            anchor.setAttribute('rel', 'noreferrer');
-            continue;
-          }
-          try {
-            const resolved = new URL(href, baseUrl);
-            if (resolved.pathname.toLowerCase().endsWith('.md')) {
-              anchor.setAttribute(
-                'href',
-                `#pharmacy-guide:${encodeURIComponent(decodeURIComponent(resolved.pathname))}`,
-              );
-              anchor.setAttribute('data-md-path', decodeURIComponent(resolved.pathname));
-            } else {
-              anchor.setAttribute(
-                'href',
-                encodeURI(decodeURIComponent(resolved.pathname)) + resolved.hash,
-              );
-              anchor.setAttribute('target', '_blank');
-              anchor.setAttribute('rel', 'noreferrer');
-            }
-          } catch {
-            // Keep original href
-          }
-        }
+    const parsed = marked.parse(rawSource.replace(/^\uFEFF/, ''), { async: false });
+    const rawHtml = typeof parsed === 'string' ? parsed : '';
+    const template = document.createElement('template');
+    template.innerHTML = DOMPurify.sanitize(rawHtml);
 
-        const clean = DOMPurify.sanitize(template.innerHTML, {
-          ADD_ATTR: ['data-md-path', 'target', 'rel'],
-        });
-        if (!cancelled) {
-          setGuide((prev) => (prev ? { ...prev, status: 'ready', html: clean } : null));
+    const baseUrl = new URL(guide.mdPath, window.location.origin);
+    for (const anchor of template.content.querySelectorAll('a[href]')) {
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('#')) continue;
+      if (/^https?:\/\//i.test(href) || /^mailto:/i.test(href)) {
+        anchor.setAttribute('target', '_blank');
+        anchor.setAttribute('rel', 'noreferrer');
+        continue;
+      }
+      try {
+        const resolved = new URL(href, baseUrl);
+        const decodedPath = decodeURIComponent(resolved.pathname);
+        if (decodedPath.toLowerCase().endsWith('.md')) {
+          anchor.setAttribute('href', `#pharmacy-guide:${encodeURIComponent(decodedPath)}`);
+          anchor.setAttribute('data-md-path', decodedPath);
+        } else {
+          anchor.setAttribute('href', encodeURI(decodedPath) + resolved.hash);
+          anchor.setAttribute('target', '_blank');
+          anchor.setAttribute('rel', 'noreferrer');
         }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setGuide((prev) => (prev ? { ...prev, status: 'error', html: '' } : null));
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
+      } catch {
+        // Keep original href
+      }
+    }
+
+    const clean = DOMPurify.sanitize(template.innerHTML, {
+      ADD_ATTR: ['data-md-path', 'target', 'rel'],
+    });
+    setGuide((prev) => (prev ? { ...prev, status: 'ready', html: clean } : null));
   }, [guide?.mdPath, guide?.status]);
 
   const handleMarkdownClick = (event: MouseEvent<HTMLDivElement>) => {

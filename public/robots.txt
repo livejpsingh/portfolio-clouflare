@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /pharmacy/education/
-Disallow: /*.md$
 
 Sitemap: https://portfolio-clouflare.livejpsingh.workers.dev/sitemap.xml
