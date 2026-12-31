@@ -1,0 +1,275 @@
+/* Portfolio-Driven Showcase Section (inspired by clean vertical resume & project showcase layouts) */
+
+.showcase-hero {
+  position: relative;
+  text-align: center;
+  padding: 3rem 1.75rem 2.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 85%, rgba(167, 139, 250, 0.14), transparent 48%),
+    var(--bg-surface);
+  box-shadow: var(--shadow-glow);
+  margin-bottom: 2.5rem;
+}
+
+.showcase-avatar {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.28);
+}
+
+.showcase-name {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.showcase-person {
+  margin: 0.3rem 0 0.55rem;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.showcase-role-line {
+  min-height: 1.8rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.88rem, 1.8vw, 1.04rem);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent-secondary);
+  animation: blink-cursor 0.9s steps(1) infinite;
+}
+
+@keyframes blink-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+.showcase-tagline {
+  margin: 0 auto 1.4rem;
+  max-width: 64ch;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 1.4rem;
+}
+
+.showcase-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.showcase-social a {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.showcase-social a:hover {
+  color: var(--accent-primary);
+}
+
+/* About Me: Present vs Future Card */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-panel {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.window-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.window-dot.red { background: #ef4444; }
+.window-dot.yellow { background: #f59e0b; }
+.window-dot.green { background: #10b981; }
+
+.about-panel-body {
+  padding: 1.15rem 1.25rem;
+}
+
+.about-panel-body h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.02rem;
+}
+
+.about-panel-body ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.about-panel-body li {
+  margin-bottom: 0.42rem;
+}
+
+.about-panel.future {
+  border-color: color-mix(in srgb, var(--accent-primary) 42%, transparent);
+}
+
+/* Open-Source Projects Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--ease-fast), transform var(--ease-fast);
+}
+
+.project-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.project-card.featured {
+  border-top: 3px solid var(--accent-primary);
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.project-name {
+  margin: 0.3rem 0 0.35rem;
+  font-size: 1rem;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+}
+
+/* Skills Tiles */
+.skills-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.9rem;
+}
+
+.skill-group-card {
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.skill-group-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary);
+}
+
+/* Education Placeholder Slot */
+.edu-empty-card {
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.edu-empty-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .showcase-hero {
+    padding: 2rem 1.15rem 1.75rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}

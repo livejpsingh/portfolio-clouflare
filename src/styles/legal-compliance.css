@@ -357,6 +357,12 @@
   color: #fff;
 }
 
+@media (max-width: 960px) {
+  .page-switch-bar {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .ip-compare-grid {
     grid-template-columns: 1fr;

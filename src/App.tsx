@@ -11,8 +11,8 @@ import { PolyglotMatrix } from './components/interactive/PolyglotMatrix';
 import { PythonTrackSwitcher } from './components/interactive/PythonTrackSwitcher';
 import { SqlTuningCompare } from './components/interactive/SqlTuningCompare';
 import { AppShell } from './components/layout/AppShell';
+import { PortfolioShowcase } from './components/portfolio/PortfolioShowcase';
 import { ZeroToProModule } from './components/tutorial/ZeroToProModule';
-import { developerProfile } from './data/profile';
 import { cssMultiFlavorModule } from './data/tutorials/cssMultiFlavor';
 import { dsaPatternsDesignModule } from './data/tutorials/dsaPatternsDesign';
 import { javaCoreAdvancedModule } from './data/tutorials/javaCoreAdvanced';
@@ -41,13 +41,29 @@ const FdeRoadmapPage = lazy(() =>
   })),
 );
 
+const PharmacyHubPage = lazy(() =>
+  import('./components/pages/PharmacyHubPage').then((m) => ({
+    default: m.PharmacyHubPage,
+  })),
+);
+
+const CybersecurityHubPage = lazy(() =>
+  import('./components/pages/CybersecurityHubPage').then((m) => ({
+    default: m.CybersecurityHubPage,
+  })),
+);
+
 const navGroups: NavGroup[] = [
   {
-    title: 'Overview',
+    title: 'Portfolio',
     items: [
-      { id: 'home', label: 'Home & Profile' },
-      { id: 'tracks', label: 'Engineering Tracks' },
+      { id: 'home', label: 'Hero & Intro' },
+      { id: 'about', label: 'About (Now → Future)' },
+      { id: 'projects', label: 'Flagship Projects', badge: '16' },
+      { id: 'skills', label: 'Core Skills' },
       { id: 'experience', label: 'Experience Timeline' },
+      { id: 'education', label: 'Education & Certs' },
+      { id: 'tracks', label: 'Zero → Pro Tracks' },
     ],
   },
   {
@@ -87,10 +103,47 @@ const navGroups: NavGroup[] = [
     items: [{ id: 'uow-6-2-rag-llm', label: 'RAG, LLM & Agents', badge: 'UoW-6.2' }],
   },
   {
-    title: 'Career & Governance',
+    title: 'Career & Learning Spaces',
     items: [
       { id: 'fde-roadmap', label: 'Full Stack → FDE', badge: '6-Mo' },
+      { id: 'pharmacy-hub', label: 'Pharmacy Domain', badge: '14' },
+      { id: 'cyber-hub', label: 'Cybersecurity Domain', badge: '14' },
       { id: 'legal-compliance', label: 'IP & Legal Compliance', badge: 'Guide' },
+    ],
+  },
+];
+
+const cyberNavGroups: NavGroup[] = [
+  {
+    title: 'Switch View',
+    items: [{ id: 'back-portfolio', label: '← Back to Portfolio' }],
+  },
+  {
+    title: 'FDE Cybersecurity Domain',
+    items: [
+      { id: 'cyber-blueprint', label: '1. Zero Trust Blueprint' },
+      { id: 'cyber-domains', label: '2. Domain Matrix', badge: '14' },
+      { id: 'cyber-killchain', label: '3. Red Team Kill Chain' },
+      { id: 'cyber-repos', label: '4. Security Repos', badge: '6' },
+      { id: 'cyber-checklist', label: '5. Readiness (12)', badge: 'Live' },
+      { id: 'cyber-standards', label: '6. Global Standards' },
+    ],
+  },
+];
+
+const pharmacyNavGroups: NavGroup[] = [
+  {
+    title: 'Switch View',
+    items: [{ id: 'back-portfolio', label: '← Back to Portfolio' }],
+  },
+  {
+    title: 'FDE Pharmacy Domain',
+    items: [
+      { id: 'pharma-domain-mastery', label: '1. Required Matrix', badge: '14' },
+      { id: 'pharma-execution-path', label: '2. Product Blueprint' },
+      { id: 'pharma-business-roadmap', label: '3. Business Roadmap' },
+      { id: 'pharma-specialties', label: '4. FDE Specializations', badge: '10' },
+      { id: 'pharma-devices', label: '5. MedTech Playbooks', badge: '7' },
     ],
   },
 ];
@@ -200,14 +253,44 @@ const trackCards = [
   },
 ];
 
-type PageView = 'portfolio' | 'fde' | 'legal';
+type PageView = 'portfolio' | 'fde' | 'pharmacy' | 'cyber' | 'legal';
 
 function getInitialPage(): PageView {
   if (typeof window === 'undefined') return 'portfolio';
   if (window.location.hash.startsWith('#legal')) return 'legal';
   if (window.location.hash.startsWith('#fde')) return 'fde';
+  if (window.location.hash.startsWith('#pharmacy')) return 'pharmacy';
+  if (window.location.hash.startsWith('#cyber')) return 'cyber';
   return 'portfolio';
 }
+
+const pageSeoMeta: Record<PageView, { title: string; description: string }> = {
+  portfolio: {
+    title: 'Programmer Points by JP — Full-Stack, AI/FDE & Security Portfolio',
+    description:
+      'Portfolio of Jitendra Pratap Singh: Full-Stack Java/Spring, 16 open-source repos, AI Forward Deployed Engineer roadmap, Zero Trust, Pharmacy & IP compliance.',
+  },
+  fde: {
+    title: 'Full Stack → Forward Deployed Engineer (FDE) Roadmap | JP',
+    description:
+      '6-month transition plan from Full Stack Developer to AI Forward Deployed Engineer with interactive ROI calculator, system design & readiness checklist.',
+  },
+  pharmacy: {
+    title: 'Pharmacy Domain Mastery for FDE & Engineers | JP',
+    description:
+      'FDE product-level pharmacy mastery: HL7 FHIR, RxNorm, HIPAA, 21 CFR Part 11, GxP/CSV, HEOR/PBM billing, MedTech compliance & business roadmap.',
+  },
+  cyber: {
+    title: 'Cybersecurity Domain Mastery: Zero Trust & Red Teaming | JP',
+    description:
+      'Global-standard cybersecurity mastery for FDEs: identity attacks, Zero Trust (NIST SP 800-207), Red/Purple Teaming, OWASP API/LLM, DevSecOps & PQC.',
+  },
+  legal: {
+    title: 'Software IP & Legal Compliance Guide (India & Global) | JP',
+    description:
+      'Educational reference for Copyright Act 1957, software ownership, contracts, OSS licensing, global privacy laws, AI IP risks & 32-check delivery sign-off.',
+  },
+};
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -217,13 +300,24 @@ export default function App() {
     const initial = getInitialPage();
     if (initial === 'legal') return 'legal-1';
     if (initial === 'fde') return 'fde-architecture';
+    if (initial === 'pharmacy') return 'pharma-domain-mastery';
+    if (initial === 'cyber') return 'cyber-blueprint';
     return 'home';
   });
+
+  useEffect(() => {
+    const meta = pageSeoMeta[page];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+  }, [page]);
 
   useEffect(() => {
     const onHash = () => {
       if (window.location.hash.startsWith('#legal')) setPage('legal');
       else if (window.location.hash.startsWith('#fde')) setPage('fde');
+      else if (window.location.hash.startsWith('#pharmacy')) setPage('pharmacy');
+      else if (window.location.hash.startsWith('#cyber')) setPage('cyber');
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -232,9 +326,25 @@ export default function App() {
   const switchPage = (next: PageView) => {
     setPage(next);
     window.location.hash =
-      next === 'legal' ? '#legal-compliance' : next === 'fde' ? '#fde-roadmap' : '#home';
+      next === 'legal'
+        ? '#legal-compliance'
+        : next === 'fde'
+          ? '#fde-roadmap'
+          : next === 'pharmacy'
+            ? '#pharmacy'
+            : next === 'cyber'
+              ? '#cybersecurity'
+              : '#home';
     setActiveId(
-      next === 'legal' ? 'legal-1' : next === 'fde' ? 'fde-architecture' : 'home',
+      next === 'legal'
+        ? 'legal-1'
+        : next === 'fde'
+          ? 'fde-architecture'
+          : next === 'pharmacy'
+            ? 'pharma-domain-mastery'
+            : next === 'cyber'
+              ? 'cyber-blueprint'
+              : 'home',
     );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -246,6 +356,14 @@ export default function App() {
     }
     if (id === 'fde-roadmap') {
       switchPage('fde');
+      return;
+    }
+    if (id === 'pharmacy-hub') {
+      switchPage('pharmacy');
+      return;
+    }
+    if (id === 'cyber-hub') {
+      switchPage('cyber');
       return;
     }
     if (id === 'back-portfolio') {
@@ -273,7 +391,25 @@ export default function App() {
         className={`page-switch-btn ${page === 'fde' ? 'active' : ''}`}
         onClick={() => switchPage('fde')}
       >
-        FDE Roadmap
+        FDE
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={page === 'pharmacy'}
+        className={`page-switch-btn ${page === 'pharmacy' ? 'active' : ''}`}
+        onClick={() => switchPage('pharmacy')}
+      >
+        Pharmacy
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={page === 'cyber'}
+        className={`page-switch-btn ${page === 'cyber' ? 'active' : ''}`}
+        onClick={() => switchPage('cyber')}
+      >
+        Cyber
       </button>
       <button
         type="button"
@@ -290,7 +426,15 @@ export default function App() {
   return (
     <AppShell
       navGroups={
-        page === 'legal' ? legalNavGroups : page === 'fde' ? fdeNavGroups : navGroups
+        page === 'legal'
+          ? legalNavGroups
+          : page === 'fde'
+            ? fdeNavGroups
+            : page === 'pharmacy'
+              ? pharmacyNavGroups
+              : page === 'cyber'
+                ? cyberNavGroups
+                : navGroups
       }
       activeId={activeId}
       onSelectNav={handleSelectNav}
@@ -319,38 +463,32 @@ export default function App() {
         >
           <FdeRoadmapPage onBack={() => switchPage('portfolio')} />
         </Suspense>
+      ) : page === 'pharmacy' ? (
+        <Suspense
+          fallback={
+            <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
+              Loading Pharmacy Domain Mastery…
+            </div>
+          }
+        >
+          <PharmacyHubPage onBack={() => switchPage('portfolio')} />
+        </Suspense>
+      ) : page === 'cyber' ? (
+        <Suspense
+          fallback={
+            <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
+              Loading Cybersecurity Domain Mastery…
+            </div>
+          }
+        >
+          <CybersecurityHubPage onBack={() => switchPage('portfolio')} />
+        </Suspense>
       ) : (
         <>
-      <section className="hero" id="home">
-        <div className="hero-eyebrow">
-          <span className="hero-dot" aria-hidden="true" />
-          <span>{developerProfile.availability}</span>
-        </div>
-        <h1>
-          Engineering from <span className="gradient-text">Zero to Pro</span>
-        </h1>
-        <p className="hero-subtitle">
-          <strong>{developerProfile.name}</strong> — {developerProfile.title}.{' '}
-          {developerProfile.tagline}
-        </p>
-        <div className="hero-actions">
-          <a href="#uow-1-1-java" className="btn-primary">
-            Start UoW-1.1: Core &amp; Advanced Java →
-          </a>
-          <button type="button" className="btn-secondary" onClick={() => switchPage('legal')}>
-            IP &amp; Legal Compliance Guide
-          </button>
-        </div>
-        <div className="hero-meta">
-          <span>📍 {developerProfile.location}</span>
-          <span>✉ {developerProfile.email}</span>
-          {developerProfile.links.map((link) => (
-            <a key={link.label} href={link.url} target="_blank" rel="noreferrer">
-              {link.label} ↗
-            </a>
-          ))}
-        </div>
-      </section>
+      <PortfolioShowcase
+        onOpenFde={() => switchPage('fde')}
+        onOpenLegal={() => switchPage('legal')}
+      />
 
       <section className="section" id="tracks">
         <div className="section-header">
@@ -509,32 +647,6 @@ export default function App() {
           onToggleStageDone={toggleStageDone}
         />
         <RagPipelineDiagram />
-      </section>
-
-      <section className="section" id="experience">
-        <div className="section-header">
-          <h2>Developer Experience Timeline</h2>
-          <p>Engineering delivery, architecture leadership, and production ownership</p>
-        </div>
-        <div className="timeline">
-          {developerProfile.experience.map((exp) => (
-            <div className="timeline-item" key={exp.period}>
-              <div className="timeline-top">
-                <span className="timeline-role">{exp.role}</span>
-                <span className="timeline-period">{exp.period}</span>
-              </div>
-              <div className="timeline-company">{exp.company}</div>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                {exp.summary}
-              </p>
-              <ul>
-                {exp.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </section>
         </>
       )}

@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Pharmaceutical Industry: Career &amp; Business Problem-Solving Roadmap</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #0f4c81;
+      --primary-dark: #0b355c;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --emerald: #059669;
+      --emerald-light: #d1fae5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --indigo: #4338ca;
+      --indigo-light: #e0e7ff;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding-left: 244px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #092b4c 0%, #0f4c81 52%, #0d9488 100%);
+      color: #fff;
+      padding: 56px 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.12), transparent 40%),
+        radial-gradient(circle at 12% 85%, rgba(13,148,136,0.28), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 12px;
+      max-width: 820px;
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+    .stat-pill span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* Vertical section navigation */
+    .topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      width: 244px;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
+    }
+    .topnav::before {
+      content: "CAREER ROADMAP";
+      display: block;
+      padding: 4px 10px 14px;
+      color: var(--subtle);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .topnav-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+    }
+    .topnav a {
+      white-space: normal;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .topnav a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      scroll-margin-top: 66px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 12px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .lead {
+      color: var(--muted);
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .note {
+      background: #f0f9ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      color: #1e3a5f;
+      margin: 16px 0;
+    }
+    .note.amber {
+      background: #fffbeb;
+      border-left-color: var(--amber);
+      color: #78350f;
+    }
+    .note.teal {
+      background: #f0fdfa;
+      border-left-color: var(--teal);
+      color: #134e4a;
+    }
+
+    /* Value Chain Grid */
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .chain-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      position: relative;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .chain-step:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow-sm);
+    }
+    .chain-step .num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .chain-step strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .chain-step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .university-resource {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .university-resource:hover { text-decoration: none; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 13px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 13px;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: top;
+      color: #1e293b;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Search box */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+      padding: 9px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn.primary:hover { background: var(--primary-dark); }
+
+    /* Hierarchy ladder */
+    .ladder {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .ladder-row {
+      display: grid;
+      grid-template-columns: 62px 1.2fr 1.6fr 125px;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .lvl-tag {
+      font-weight: 800;
+      font-size: 12px;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--primary);
+    }
+    .ladder-row.top .lvl-tag { background: #0f172a; }
+    .ladder-row.exec .lvl-tag { background: #4338ca; }
+    .ladder-row.mid .lvl-tag { background: #0d9488; }
+    .ladder-row.entry .lvl-tag { background: #64748b; }
+    .ladder-years {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pathways {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .pathway-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--surface-alt);
+    }
+    .pathway-box h4 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--primary-dark);
+    }
+    .flow-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .flow-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .flow-arrow {
+      text-align: center;
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Accordion Domains */
+    details.domain {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+    details.domain[open] {
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-sm);
+    }
+    details.domain summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      background: #f8fafc;
+    }
+    details.domain summary::-webkit-details-marker { display: none; }
+    details.domain summary:hover { background: #eff6ff; }
+    .domain-id {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+    .chevron {
+      font-size: 12px;
+      color: var(--subtle);
+      transition: transform 0.15s;
+    }
+    details.domain[open] .chevron { transform: rotate(90deg); }
+    .domain-body {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+    .domain-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.8px;
+    }
+    .meta-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Rating Bars */
+    .rating-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 110px;
+    }
+    .rating-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .rating-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .rating-fill.usa { background: var(--primary); }
+    .rating-fill.india { background: var(--teal); }
+    .rating-num {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 28px;
+      color: var(--muted);
+    }
+
+    /* Case studies */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .case-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--surface-alt);
+    }
+    .case-card .case-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .case-card h4 { margin: 0 0 8px; font-size: 15.5px; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .kpi-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 17px;
+      color: var(--teal);
+    }
+    .kpi-box span {
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .calc-inputs {
+      display: grid;
+      gap: 12px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    .field input[type="number"],
+    .field input[type="range"] {
+      width: 100%;
+    }
+    .field input[type="number"] {
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .calc-results {
+      background: linear-gradient(160deg, #0b355c, #0f4c81);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .res-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .res-row span { font-size: 13px; color: rgba(255,255,255,0.82); }
+    .res-row strong { font-size: 20px; font-weight: 800; }
+    .res-row.highlight strong { color: #5eead4; font-size: 24px; }
+
+    /* Salary KPI cards */
+    .salary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+    .sal-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .sal-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+    .sal-card strong {
+      display: block;
+      font-size: 26px;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+    .sal-card small { font-size: 11.5px; color: var(--muted); }
+
+    /* Interactive interest picker */
+    .interest-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .interest-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .interest-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .interest-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .interest-output {
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .interest-output h4 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .interest-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .interest-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: grid;
+      gap: 12px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--teal));
+    }
+    .tl-item {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+    .tl-item strong { color: var(--primary-dark); }
+    .tl-item p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+    .tl-outcome {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #065f46;
+      background: var(--emerald-light);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 12.5px;
+      padding: 24px 16px 40px;
+    }
+
+    @media (max-width: 780px) {
+      body { padding-left: 0; }
+      .topnav {
+        position: sticky;
+        inset: auto;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 8px 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .topnav::before { display: none; }
+      .topnav-inner {
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding-bottom: 2px;
+      }
+      .topnav a { white-space: nowrap; font-size: 11px; }
+      section.card { padding: 20px 18px; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .ladder-row { grid-template-columns: 56px 1fr; }
+      .ladder-years { text-align: left; }
+    }
+    @media print {
+      body { padding-left: 0; }
+      .topnav, .toolbar, .interest-pills { display: none !important; }
+      section.card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="hero-badge">Career &amp; Strategy Guide</span>
+        <span class="hero-badge">Global Pharma Ecosystem</span>
+        <span class="hero-badge">Zero → Expert Roadmap</span>
+      </div>
+      <h1>Global Pharmaceutical Industry:<br />Complete Career &amp; Business Problem-Solving Roadmap</h1>
+      <p>Understand what real-world problems pharmaceutical professionals solve, what value they create for businesses and society, and how they progress from a fresher to a global industry expert.</p>
+      <p>Whether someone studies at UNC, UCSF, or an Indian pharmacy university, pharmaceutical knowledge contributes to the entire healthcare ecosystem—from discovering medicines to improving patient outcomes and managing multinational companies.</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>10</strong><span>Value Chain Stages</span></div>
+        <div class="stat-pill"><strong>25</strong><span>Major Career Domains</span></div>
+        <div class="stat-pill"><strong>12</strong><span>Professional Levels (L1–L12)</span></div>
+        <div class="stat-pill"><strong>7</strong><span>Core Skill Dimensions</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Section navigation">
+    <div class="topnav-inner">
+      <a href="#universities">Universities</a>
+      <a href="#s1">1. Value Chain</a>
+      <a href="#s2">2. Business Problems</a>
+      <a href="#s3">3. Hierarchy (L1–L12)</a>
+      <a href="#s4">4. 25 Domains</a>
+      <a href="#s5">5. Subject Map</a>
+      <a href="#s6">6. Pharm.D. vs B.Pharm</a>
+      <a href="#s7">7. Case Studies</a>
+      <a href="#s8">8. Value Calculator</a>
+      <a href="#s9">9. Employers</a>
+      <a href="#s10">10. Salaries</a>
+      <a href="#s11">11. Emerging Fields</a>
+      <a href="#s12">12. 7 Skills</a>
+      <a href="#s13">13. Zero → Expert</a>
+      <a href="#s14">14. Career Finder</a>
+      <a href="#s15">15. Social Impact</a>
+      <a href="#s16">16. Sources</a>
+      <a href="#s17">17. Strategy</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="universities" class="card">
+      <div class="section-head"><h2>Explore U.S. pharmacy university programs</h2></div>
+      <p class="lead">Compare Pharm.D. pathways and curriculum notes for two featured schools, then review a broader university list.</p>
+      <div class="chain-grid">
+        <a class="chain-step university-resource" href="../education/top-2-pharmacy-universities-syllabus-usa.md">
+          <span class="num">UNC CHAPEL HILL</span>
+          <strong>University of North Carolina</strong>
+          <p>Open the university syllabus and program notes.</p>
+        </a>
+        <a class="chain-step university-resource" href="../education/unc-vs-ucsf-pharmacy-syllabus-comparison.md">
+          <span class="num">UCSF</span>
+          <strong>University of California, San Francisco</strong>
+          <p>Compare curriculum structure and learning approaches.</p>
+        </a>
+        <a class="chain-step university-resource" href="../education/top-5-pharmacy-universities-usa.md">
+          <span class="num">MORE PROGRAMS</span>
+          <strong>Browse five university profiles</strong>
+          <p>See the full university overview and education references.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section id="s1" class="card">
+      <div class="section-head"><span class="sec-num">1</span><h2>Understanding the Pharmaceutical Industry Ecosystem</h2></div>
+      <p class="lead">Every stage of the pharmaceutical value chain represents a distinct business function, employment opportunity, and contribution to society.</p>
+      <div class="chain-grid">
+        <div class="chain-step"><span class="num">01</span><strong>Unmet medical needs</strong><p>Identify diseases and healthcare problems</p></div>
+        <div class="chain-step"><span class="num">02</span><strong>Drug discovery</strong><p>Research potential new treatments</p></div>
+        <div class="chain-step"><span class="num">03</span><strong>Drug development</strong><p>Evaluate safety, effectiveness, and formulation</p></div>
+        <div class="chain-step"><span class="num">04</span><strong>Clinical research</strong><p>Generate scientific and clinical evidence</p></div>
+        <div class="chain-step"><span class="num">05</span><strong>Regulatory approval</strong><p>Demonstrate compliance with healthcare standards</p></div>
+        <div class="chain-step"><span class="num">06</span><strong>Manufacturing &amp; quality</strong><p>Produce reliable, consistent medicines</p></div>
+        <div class="chain-step"><span class="num">07</span><strong>Supply chain &amp; distribution</strong><p>Make medicines available where needed</p></div>
+        <div class="chain-step"><span class="num">08</span><strong>Commercialisation &amp; access</strong><p>Connect healthcare innovations with patients</p></div>
+        <div class="chain-step"><span class="num">09</span><strong>Clinical pharmacy &amp; care</strong><p>Improve medication-related health outcomes</p></div>
+        <div class="chain-step"><span class="num">10</span><strong>Pharmacovigilance</strong><p>Monitor medicine safety throughout its lifecycle</p></div>
+      </div>
+      <div class="note">The US Food and Drug Administration (FDA) formally divides drug development into discovery, preclinical research, clinical research, regulatory review, and post-market safety monitoring. Around these stages, businesses have additional departments for manufacturing, finance, technology, distribution, and commercial operations.</div>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2" class="card">
+      <div class="section-head"><span class="sec-num">2</span><h2>What Are the Real Business Problems in the Pharmaceutical Industry?</h2></div>
+      <p class="lead">The industry is organised here into 25 major career domains and 12 professional levels—a practical career framework rather than a universally prescribed industry hierarchy.</p>
+      <div class="toolbar">
+        <input id="problemSearch" class="search-input" type="search" placeholder="Filter 25 business problems, departments, or value created..." />
+      </div>
+      <div class="table-wrap">
+        <table id="problemTable">
+          <thead>
+            <tr><th>No.</th><th>Business Problem</th><th>Department Responsible</th><th>Value Created for Society</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Diseases without effective treatments</td><td>Drug Discovery</td><td>New treatment possibilities</td></tr>
+            <tr><td>2</td><td>Poor medicine absorption or stability</td><td>Formulation R&amp;D</td><td>More reliable medicines</td></tr>
+            <tr><td>3</td><td>Insufficient evidence of effectiveness</td><td>Clinical Research</td><td>Evidence-based treatment</td></tr>
+            <tr><td>4</td><td>Medicine-related safety concerns</td><td>Toxicology</td><td>Patient protection</td></tr>
+            <tr><td>5</td><td>Difficulty obtaining regulatory approval</td><td>Regulatory Affairs</td><td>Compliant healthcare products</td></tr>
+            <tr><td>6</td><td>Defective pharmaceutical products</td><td>Quality Control</td><td>Consistent medicine quality</td></tr>
+            <tr><td>7</td><td>Repeated manufacturing errors</td><td>Quality Assurance</td><td>Reliable production systems</td></tr>
+            <tr><td>8</td><td>High production costs</td><td>Manufacturing</td><td>Affordable medicines</td></tr>
+            <tr><td>9</td><td>Difficulty expanding production</td><td>Technology Transfer</td><td>Greater medicine availability</td></tr>
+            <tr><td>10</td><td>Undetected adverse drug reactions</td><td>Pharmacovigilance</td><td>Improved patient safety</td></tr>
+            <tr><td>11</td><td>Inappropriate medication use</td><td>Clinical Pharmacy</td><td>Better treatment outcomes</td></tr>
+            <tr><td>12</td><td>Poor patient access to pharmacists</td><td>Community Pharmacy</td><td>Accessible healthcare</td></tr>
+            <tr><td>13</td><td>Inadequate scientific communication</td><td>Medical Affairs</td><td>Informed healthcare decisions</td></tr>
+            <tr><td>14</td><td>Complex medical documentation</td><td>Medical Writing</td><td>Clear scientific evidence</td></tr>
+            <tr><td>15</td><td>Medicine affordability</td><td>Health Economics</td><td>Better use of healthcare budgets</td></tr>
+            <tr><td>16</td><td>Limited insurance coverage</td><td>Market Access</td><td>Improved treatment accessibility</td></tr>
+            <tr><td>17</td><td>Medicine shortages</td><td>Supply Chain</td><td>Continuous availability</td></tr>
+            <tr><td>18</td><td>Poor demand forecasting</td><td>Business Analytics</td><td>Reduced shortages and waste</td></tr>
+            <tr><td>19</td><td>Limited product awareness</td><td>Pharmaceutical Marketing</td><td>Responsible product communication</td></tr>
+            <tr><td>20</td><td>Weak business growth</td><td>Business Development</td><td>New products and partnerships</td></tr>
+            <tr><td>21</td><td>Poor digital infrastructure</td><td>Pharmacy Informatics</td><td>Efficient healthcare systems</td></tr>
+            <tr><td>22</td><td>Lack of personalised treatments</td><td>Precision Medicine</td><td>More targeted healthcare</td></tr>
+            <tr><td>23</td><td>Unequal healthcare access</td><td>Public Health</td><td>Improved population health</td></tr>
+            <tr><td>24</td><td>Shortage of trained professionals</td><td>Education and Research</td><td>Skilled healthcare workforce</td></tr>
+            <tr><td>25</td><td>Inefficient business strategy</td><td>Consulting and Entrepreneurship</td><td>Sustainable healthcare innovation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3" class="card">
+      <div class="section-head"><span class="sec-num">3</span><h2>Career Hierarchy: Zero to Global Industry Expert</h2></div>
+      <p class="lead">The experience ranges below are illustrative. Promotions depend on expertise, qualifications, performance, organisational structure, and available opportunities.</p>
+      <div class="ladder">
+        <div class="ladder-row top"><span class="lvl-tag">L12</span><strong>CEO / President / Founder</strong><span>Entire enterprise and global strategy</span><span class="ladder-years">20–30+ years</span></div>
+        <div class="ladder-row top"><span class="lvl-tag">L11</span><strong>Chief Scientific / Medical / Operating Officer</strong><span>Enterprise-wide functional leadership</span><span class="ladder-years">18–25+ years</span></div>
+        <div class="ladder-row exec"><span class="lvl-tag">L10</span><strong>Senior VP / Executive VP</strong><span>Global business portfolio</span><span class="ladder-years">15–25+ years</span></div>
+        <div class="ladder-row exec"><span class="lvl-tag">L9</span><strong>Vice President / Global Head</strong><span>International business function</span><span class="ladder-years">12–20+ years</span></div>
+        <div class="ladder-row exec"><span class="lvl-tag">L8</span><strong>Senior Director</strong><span>Multiple departments or programmes</span><span class="ladder-years">10–18 years</span></div>
+        <div class="ladder-row mid"><span class="lvl-tag">L7</span><strong>Director / Department Head</strong><span>Department strategy and budget</span><span class="ladder-years">8–15 years</span></div>
+        <div class="ladder-row mid"><span class="lvl-tag">L6</span><strong>Associate Director</strong><span>Major programmes and teams</span><span class="ladder-years">7–12 years</span></div>
+        <div class="ladder-row mid"><span class="lvl-tag">L5</span><strong>Senior Manager / Principal Specialist</strong><span>Complex projects and technical decisions</span><span class="ladder-years">6–10 years</span></div>
+        <div class="ladder-row mid"><span class="lvl-tag">L4</span><strong>Manager / Lead Scientist</strong><span>Team or project accountability</span><span class="ladder-years">4–8 years</span></div>
+        <div class="ladder-row entry"><span class="lvl-tag">L3</span><strong>Senior Associate / Senior Scientist</strong><span>Independent problem-solving</span><span class="ladder-years">2–5 years</span></div>
+        <div class="ladder-row entry"><span class="lvl-tag">L2</span><strong>Associate / Executive / Analyst</strong><span>Operational and scientific tasks</span><span class="ladder-years">0–3 years</span></div>
+        <div class="ladder-row entry"><span class="lvl-tag">L1</span><strong>Student / Intern / Trainee</strong><span>Learning under supervision</span><span class="ladder-years">0–1 year</span></div>
+      </div>
+
+      <div class="pathways">
+        <div class="pathway-box">
+          <h4>Technical Expert Pathway</h4>
+          <div class="flow-pills">
+            <div class="flow-pill">Research Associate</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Scientist</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Senior Scientist</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Principal Scientist</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Distinguished Scientist</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Scientific Fellow</div>
+          </div>
+        </div>
+        <div class="pathway-box">
+          <h4>Business Leadership Pathway</h4>
+          <div class="flow-pills">
+            <div class="flow-pill">Associate</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Manager</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Director</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Vice President</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">Chief Officer</div><div class="flow-arrow">↓</div>
+            <div class="flow-pill">CEO</div>
+          </div>
+        </div>
+      </div>
+      <div class="note teal">A distinguished scientist can be an internationally recognised expert without becoming a CEO. Technical mastery and corporate leadership are different forms of career success.</div>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4" class="card">
+      <div class="section-head"><span class="sec-num">4</span><h2>Detailed Career Domains, Job Descriptions &amp; Business Problems (25 Domains)</h2></div>
+      <div class="toolbar">
+        <input id="domainSearch" class="search-input" type="search" placeholder="Search domains or job titles (e.g., MSL, QA, HEOR, CRA)..." />
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn" id="expandAllBtn">Expand All</button>
+          <button type="button" class="btn" id="collapseAllBtn">Collapse All</button>
+        </div>
+      </div>
+      <div id="domainsContainer"></div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5" class="card">
+      <div class="section-head"><span class="sec-num">5</span><h2>Which Pharmacy Subjects Solve Which Business Problems?</h2></div>
+      <p class="lead">The direct connection between the university syllabus and the actual pharmaceutical industry.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Academic Subject</th><th>Industrial Application</th><th>Career Opportunities</th></tr></thead>
+          <tbody>
+            <tr><td>Human Anatomy</td><td>Understanding human body systems</td><td>Clinical pharmacy</td></tr>
+            <tr><td>Physiology</td><td>Understanding biological functions</td><td>Clinical research</td></tr>
+            <tr><td>Pathophysiology</td><td>Understanding disease mechanisms</td><td>Medical affairs</td></tr>
+            <tr><td>Biochemistry</td><td>Understanding molecular processes</td><td>Biotechnology research</td></tr>
+            <tr><td>Organic Chemistry</td><td>Understanding chemical compounds</td><td>Pharmaceutical research</td></tr>
+            <tr><td>Medicinal Chemistry</td><td>Understanding drug structure and action</td><td>Drug discovery</td></tr>
+            <tr><td>Pharmacology</td><td>Evaluating medicine effects</td><td>Clinical pharmacy, safety</td></tr>
+            <tr><td>Pharmaceutics</td><td>Understanding pharmaceutical products</td><td>Formulation R&amp;D</td></tr>
+            <tr><td>Pharmaceutical Analysis</td><td>Evaluating product quality</td><td>QC, analytical R&amp;D</td></tr>
+            <tr><td>Microbiology</td><td>Understanding microorganisms</td><td>Quality, infectious disease research</td></tr>
+            <tr><td>Pharmacognosy</td><td>Studying natural medicinal compounds</td><td>Natural product research</td></tr>
+            <tr><td>Pharmacokinetics</td><td>Understanding medicine behaviour in the body</td><td>Clinical pharmacology</td></tr>
+            <tr><td>Toxicology</td><td>Evaluating potential safety concerns</td><td>Nonclinical safety</td></tr>
+            <tr><td>Pharmaceutical Biotechnology</td><td>Biological healthcare innovations</td><td>Biopharmaceutical research</td></tr>
+            <tr><td>Industrial Pharmacy</td><td>Commercial pharmaceutical operations</td><td>Manufacturing</td></tr>
+            <tr><td>Quality Assurance</td><td>Preventing process failures</td><td>Quality management</td></tr>
+            <tr><td>Pharmacy Law</td><td>Understanding legal requirements</td><td>Regulatory affairs</td></tr>
+            <tr><td>Biostatistics</td><td>Evaluating scientific data</td><td>Clinical research, analytics</td></tr>
+            <tr><td>Pharmacoeconomics</td><td>Evaluating healthcare value</td><td>HEOR, market access</td></tr>
+            <tr><td>Pharmacogenomics</td><td>Understanding genetic variation</td><td>Precision medicine</td></tr>
+            <tr><td>Pharmacotherapy</td><td>Evaluating therapeutic approaches</td><td>Clinical pharmacy</td></tr>
+            <tr><td>Research Methodology</td><td>Generating reliable evidence</td><td>Research and development</td></tr>
+            <tr><td>Pharmaceutical Management</td><td>Managing business resources</td><td>Operations, marketing</td></tr>
+            <tr><td>Pharmaceutical Informatics</td><td>Connecting healthcare and technology</td><td>Digital healthcare</td></tr>
+            <tr><td>Pharmacovigilance</td><td>Monitoring medication safety</td><td>Drug safety</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6" class="card">
+      <div class="section-head"><span class="sec-num">6</span><h2>USA Pharm.D. vs Indian B.Pharm Career Opportunities</h2></div>
+      <p class="lead">Illustrative curriculum alignment (1 = limited direct preparation; 5 = strong direct preparation). Additional education and licensing may be required.</p>
+      <div class="table-wrap">
+        <table id="alignmentTable">
+          <thead><tr><th>Career Area</th><th>USA Pharm.D.</th><th>Indian B.Pharm</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Important Qualification Differences</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qualification</th><th>Strongest Career Alignment</th></tr></thead>
+          <tbody>
+            <tr><td>Indian B.Pharm</td><td>Manufacturing, QA, QC, regulatory affairs, sales</td></tr>
+            <tr><td>Indian M.Pharm</td><td>Formulation, analytical research, specialised pharmaceutical sciences</td></tr>
+            <tr><td>Indian Pharm.D.</td><td>Clinical pharmacy, drug safety, clinical research</td></tr>
+            <tr><td>USA Pharm.D.</td><td>Clinical pharmacy, medical affairs, managed care, drug safety</td></tr>
+            <tr><td>USA BS Pharmaceutical Sciences</td><td>Industrial and scientific research foundations</td></tr>
+            <tr><td>MS Pharmaceutical Sciences</td><td>Specialised research and development</td></tr>
+            <tr><td>PhD</td><td>Advanced scientific research and technical leadership</td></tr>
+            <tr><td>MBA</td><td>Business strategy, marketing and corporate leadership</td></tr>
+            <tr><td>MPH</td><td>Public health and healthcare policy</td></tr>
+            <tr><td>MS Data Science</td><td>Pharmaceutical analytics and computational research</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note amber"><strong>Licensing limitation:</strong> A four-year Indian B.Pharm generally does not satisfy the US foreign pharmacy graduate certification curriculum-length requirement for graduates after 2003. US pharmacist licensure has separate examination, training, and state-specific requirements. Indian pharmacist registration is administered by State Pharmacy Councils. Nonclinical industry jobs have different requirements.</div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7" class="card">
+      <div class="section-head"><span class="sec-num">7</span><h2>Real Business Problem-Solving Case Studies</h2></div>
+      <p class="lead">Hypothetical examples with illustrative numbers explaining how pharmaceutical professionals create measurable value.</p>
+      <div class="case-grid">
+        <div class="case-card">
+          <span class="case-tag">Case Study 1</span>
+          <h4>Pharmaceutical Manufacturing Losses</h4>
+          <p style="font-size:13px;color:var(--muted);">10 million units produced annually; 5% rejected due to quality issues (500,000 units at $10/unit).</p>
+          <div class="kpi-strip">
+            <div class="kpi-box"><strong>$5,000,000</strong><span>Before (5%)</span></div>
+            <div class="kpi-box"><strong>$1,000,000</strong><span>After (1%)</span></div>
+            <div class="kpi-box"><strong>$4,000,000</strong><span>Gross Savings</span></div>
+          </div>
+          <p style="font-size:12.8px;margin-bottom:0;"><strong>Departments:</strong> QC identifies defects, QA investigates systemic failures, manufacturing improves operations, management allocates resources. <em>Social impact:</em> Less waste and better availability of quality medicines.</p>
+        </div>
+
+        <div class="case-card">
+          <span class="case-tag">Case Study 2</span>
+          <h4>Medicine Shortages in Hospitals</h4>
+          <p style="font-size:13px;color:var(--muted);">Hospital faces recurring shortages from inaccurate demand forecasting.</p>
+          <div class="kpi-strip">
+            <div class="kpi-box"><strong>75%</strong><span>Reduction in Stockouts</span></div>
+          </div>
+          <p style="font-size:12.8px;margin-bottom:0;"><strong>Team:</strong> Hospital Pharmacist, Data Analyst, Demand Planner, Procurement Manager, Informatics Specialist, Pharmacy Director. <em>Social impact:</em> More patients receive prescribed treatments on time.</p>
+        </div>
+
+        <div class="case-card">
+          <span class="case-tag">Case Study 3</span>
+          <h4>High Healthcare Treatment Costs</h4>
+          <p style="font-size:13px;color:var(--muted);">Evaluating economic value of a new treatment vs existing options.</p>
+          <p style="font-size:12.8px;margin-bottom:0;"><strong>Team:</strong> Clinical Pharmacist, Health Economist, Data Scientist, Market Access Manager, Public Health Specialist, Medical Director. <em>Objective:</em> Achieve appropriate health outcomes while using healthcare resources responsibly.</p>
+        </div>
+
+        <div class="case-card">
+          <span class="case-tag">Case Study 4</span>
+          <h4>Medication Safety in Hospitals</h4>
+          <p style="font-size:13px;color:var(--muted);">Hospital experiences 200 medication-related incidents annually; improved via better review, training, and IT systems.</p>
+          <div class="kpi-strip">
+            <div class="kpi-box"><strong>70%</strong><span>Incident Reduction</span></div>
+            <div class="kpi-box"><strong>140</strong><span>Fewer Incidents/Yr</span></div>
+          </div>
+          <p style="font-size:12.8px;margin-bottom:0;"><strong>Departments:</strong> Clinical pharmacy, nursing, medical teams, healthcare informatics, quality management, administration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8" class="card">
+      <div class="section-head"><span class="sec-num">8</span><h2>Interactive Pharmaceutical Business Value Calculator</h2></div>
+      <p class="lead">Model how reducing manufacturing quality failures creates measurable financial value.</p>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="calcUnits">Annual production units</label>
+            <input id="calcUnits" type="number" min="0" step="100000" value="10000000" />
+          </div>
+          <div class="field">
+            <label for="calcCost">Cost per rejected unit ($)</label>
+            <input id="calcCost" type="number" min="0" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="calcCurrentRate">Current rejection rate <span id="lblCurrentRate">5%</span></label>
+            <input id="calcCurrentRate" type="range" min="0" max="20" step="0.5" value="5" />
+          </div>
+          <div class="field">
+            <label for="calcImprovedRate">Improved rejection rate <span id="lblImprovedRate">1%</span></label>
+            <input id="calcImprovedRate" type="range" min="0" max="20" step="0.5" value="1" />
+          </div>
+          <div class="field">
+            <label for="calcImplCost">One-time implementation cost ($)</label>
+            <input id="calcImplCost" type="number" min="0" step="50000" value="500000" />
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="res-row"><span>Current annual loss</span><strong id="outCurrentLoss">$5,000,000</strong></div>
+          <div class="res-row"><span>Improved annual loss</span><strong id="outImprovedLoss">$1,000,000</strong></div>
+          <div class="res-row"><span>Gross annual savings</span><strong id="outGrossSavings">$4,000,000</strong></div>
+          <div class="res-row highlight"><span>Net first-year savings</span><strong id="outNetSavings">$3,500,000</strong></div>
+        </div>
+      </div>
+      <div class="note">Simplified business model. Actual savings depend on fixed costs, operational constraints, and the effectiveness of quality improvements.</div>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9" class="card">
+      <div class="section-head"><span class="sec-num">9</span><h2>Pharmaceutical Industry Employment Sectors</h2></div>
+      <p class="lead">Example employers and institutions illustrating the breadth of the industry (not verified current vacancies).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Employment Sector</th><th>Example Organisations</th><th>Problems Solved</th></tr></thead>
+          <tbody>
+            <tr><td>Innovative pharmaceuticals</td><td>Pfizer, Roche, Novartis</td><td>New healthcare innovations</td></tr>
+            <tr><td>Generic pharmaceuticals</td><td>Sun Pharma, Cipla, Dr. Reddy's</td><td>Affordable medicine availability</td></tr>
+            <tr><td>Biotechnology</td><td>Amgen, Biocon, Moderna</td><td>Biological healthcare research</td></tr>
+            <tr><td>Contract research (CRO)</td><td>IQVIA, ICON, Parexel</td><td>Clinical research execution</td></tr>
+            <tr><td>Contract dev. &amp; mfg. (CDMO)</td><td>Lonza, Catalent, Syngene</td><td>Development and production services</td></tr>
+            <tr><td>Hospitals</td><td>Apollo Hospitals, Mayo Clinic</td><td>Patient care and medication safety</td></tr>
+            <tr><td>Retail pharmacy</td><td>CVS Health, Apollo Pharmacy</td><td>Community healthcare access</td></tr>
+            <tr><td>Healthcare consulting</td><td>McKinsey, Deloitte, ZS</td><td>Business and operational strategy</td></tr>
+            <tr><td>Healthcare analytics</td><td>IQVIA, Optum</td><td>Data-driven healthcare decisions</td></tr>
+            <tr><td>Government regulation</td><td>FDA, CDSCO</td><td>Product safety and compliance</td></tr>
+            <tr><td>Global public health</td><td>WHO, UNICEF</td><td>Population health and access</td></tr>
+            <tr><td>Academic research</td><td>UNC, UCSF, NIPER</td><td>Education and scientific research</td></tr>
+            <tr><td>Digital healthcare</td><td>Healthcare technology startups</td><td>Healthcare system efficiency</td></tr>
+            <tr><td>Health insurance</td><td>UnitedHealth Group, health insurers</td><td>Healthcare coverage and costs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10" class="card">
+      <div class="section-head"><span class="sec-num">10</span><h2>Salary &amp; Employment Prospects</h2></div>
+      <p class="lead">U.S. Bureau of Labor Statistics benchmarks and projected pharmacist employment trends.</p>
+      <div class="salary-cards">
+        <div class="sal-card"><span>US Pharmacists</span><strong>$140,910</strong><small>Median annual salary (May 2025)</small></div>
+        <div class="sal-card"><span>US Industrial Prod. Managers</span><strong>$126,060</strong><small>Median annual salary (May 2025)</small></div>
+        <div class="sal-card"><span>US Pharmacist Openings</span><strong>12,500</strong><small>Projected annual average (2025–2035)</small></div>
+        <div class="sal-card"><span>US Pharmacist Growth</span><strong>5%</strong><small>Projected growth (2025–2035)</small></div>
+      </div>
+      <div class="note amber">U.S. figures are occupation-wide benchmarks, not entry-level salary guarantees. Pay varies by role, employer, location, specialty, qualifications, and experience.</div>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11" class="card">
+      <div class="section-head"><span class="sec-num">11</span><h2>Emerging Pharmaceutical Career Specialisations</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Specialisation</th><th>Knowledge Combination</th><th>Business Problem Solved</th></tr></thead>
+          <tbody>
+            <tr><td>AI in drug discovery</td><td>Pharmacy + AI + biology</td><td>Inefficient scientific discovery</td></tr>
+            <tr><td>Computational pharmacology</td><td>Pharmacy + mathematics</td><td>Complex biological prediction</td></tr>
+            <tr><td>Pharmacometrics</td><td>Pharmacokinetics + statistics</td><td>Understanding treatment variability</td></tr>
+            <tr><td>Real-world evidence</td><td>Pharmacy + epidemiology + data</td><td>Limited evidence outside clinical studies</td></tr>
+            <tr><td>Digital therapeutics</td><td>Pharmacy + software</td><td>Limited access to healthcare support</td></tr>
+            <tr><td>Pharmaceutical automation</td><td>Pharmacy + engineering</td><td>Operational inefficiency</td></tr>
+            <tr><td>Regulatory intelligence</td><td>Pharmacy + law + analytics</td><td>Changing regulatory requirements</td></tr>
+            <tr><td>Pharmaceutical cybersecurity</td><td>Healthcare + IT security</td><td>Healthcare data and system risks</td></tr>
+            <tr><td>Biosimilars</td><td>Biotechnology + pharmaceutical science</td><td>Access to biological treatments</td></tr>
+            <tr><td>Cell &amp; gene therapy research</td><td>Genetics + advanced biology</td><td>Complex unmet medical needs</td></tr>
+            <tr><td>Sustainable pharmaceuticals</td><td>Pharmacy + environmental science</td><td>Environmental impact</td></tr>
+            <tr><td>Antimicrobial stewardship</td><td>Pharmacy + microbiology</td><td>Antimicrobial resistance</td></tr>
+            <tr><td>Pharmaceutical IP</td><td>Pharmacy + patent law</td><td>Protection &amp; responsible use of innovation</td></tr>
+            <tr><td>Medical device regulation</td><td>Pharmacy + engineering + law</td><td>Device safety and compliance</td></tr>
+            <tr><td>Healthcare product management</td><td>Pharmacy + technology + business</td><td>Poorly designed healthcare services</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12" class="card">
+      <div class="section-head"><span class="sec-num">12</span><h2>How to Become a Global Pharmaceutical Industry Expert (7-Dimension Skill Framework)</h2></div>
+      <p class="lead">Conceptual multidisciplinary expert profile (not a measured competency score). Develop deep expertise in one dimension and working knowledge of the surrounding business functions.</p>
+      <div style="display:flex;justify-content:center;margin:10px 0 22px;">
+        <svg id="skillRadarSvg" viewBox="0 0 600 420" role="img" aria-label="Seven-dimensional skill framework radar chart showing Science, Clinical, Technology, Business, Regulation, Leadership, and Research" style="width:100%;max-width:540px;height:auto;"></svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Knowledge Dimension</th><th>What You Should Learn</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pharmaceutical science</strong></td><td>Chemistry, pharmacology, pharmaceutics</td></tr>
+            <tr><td><strong>Clinical science</strong></td><td>Diseases, therapeutics, patient outcomes</td></tr>
+            <tr><td><strong>Research</strong></td><td>Scientific methods, evidence evaluation, statistics</td></tr>
+            <tr><td><strong>Technology</strong></td><td>AI, programming, healthcare information systems</td></tr>
+            <tr><td><strong>Business</strong></td><td>Finance, economics, marketing, operations</td></tr>
+            <tr><td><strong>Regulation</strong></td><td>Ethics, quality systems, international regulations</td></tr>
+            <tr><td><strong>Leadership</strong></td><td>Communication, strategy, people and project management</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section id="s13" class="card">
+      <div class="section-head"><span class="sec-num">13</span><h2>Career Development Roadmap from Zero to Expert</h2></div>
+      <div class="timeline">
+        <div class="tl-item"><strong>Stage 1 — School-level foundations</strong><p>Learn biology, chemistry, mathematics, English, and basic computer skills.</p><span class="tl-outcome">Strong scientific and analytical foundation</span></div>
+        <div class="tl-item"><strong>Stage 2 — Pharmacy degree</strong><p>Study core pharmaceutical sciences, develop research literacy, and participate in supervised academic projects.</p><span class="tl-outcome">Professional foundation and entry-level eligibility</span></div>
+        <div class="tl-item"><strong>Stage 3 — Industry exposure</strong><p>Explore internships, business case studies, healthcare data, and professional communication.</p><span class="tl-outcome">Understanding how academic knowledge applies to industry</span></div>
+        <div class="tl-item"><strong>Stage 4 — Entry-level professional</strong><p>Choose a domain such as quality, clinical research, regulatory affairs, or analytics.</p><span class="tl-outcome">Ability to perform professional tasks accurately</span></div>
+        <div class="tl-item"><strong>Stage 5 — Specialist</strong><p>Develop domain expertise and independently solve recurring problems.</p><span class="tl-outcome">Measurable improvements in quality, costs, or outcomes</span></div>
+        <div class="tl-item"><strong>Stage 6 — Senior specialist or manager</strong><p>Lead projects, mentor colleagues, and solve cross-functional problems.</p><span class="tl-outcome">Responsibility for team and project performance</span></div>
+        <div class="tl-item"><strong>Stage 7 — Director or principal expert</strong><p>Develop department strategies, lead major programmes, or establish technical standards.</p><span class="tl-outcome">Organisation-wide impact</span></div>
+        <div class="tl-item"><strong>Stage 8 — Global industry leader</strong><p>Lead international programmes, major research portfolios, or business functions.</p><span class="tl-outcome">Influence across multiple markets and healthcare systems</span></div>
+        <div class="tl-item"><strong>Stage 9 — Industry authority</strong><p>Become a distinguished scientist, global policy adviser, chief officer, professor, or entrepreneur.</p><span class="tl-outcome">Long-term contributions to industry and society</span></div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section id="s14" class="card">
+      <div class="section-head"><span class="sec-num">14</span><h2>Which Career Is Most Suitable for Your Interests?</h2></div>
+      <p class="lead">Select a primary career interest to view a suggested progression, educational pathway, and social contribution.</p>
+      <div class="interest-pills" id="interestPills"></div>
+      <div class="interest-output" id="interestOutput"></div>
+    </section>
+
+    <!-- 15 -->
+    <section id="s15" class="card">
+      <div class="section-head"><span class="sec-num">15</span><h2>Contribution to Society at Different Career Levels</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level of Impact</th><th>Professional Contribution</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Individual</td><td>Improve one person's healthcare</td><td>Pharmacist supporting a patient</td></tr>
+            <tr><td>Team</td><td>Improve professional workflows</td><td>QA specialist improving quality systems</td></tr>
+            <tr><td>Department</td><td>Improve departmental performance</td><td>Clinical pharmacy manager</td></tr>
+            <tr><td>Organisation</td><td>Improve company-wide operations</td><td>Manufacturing director</td></tr>
+            <tr><td>Industry</td><td>Establish better industry practices</td><td>Global regulatory expert</td></tr>
+            <tr><td>National</td><td>Improve healthcare systems</td><td>Public health policy adviser</td></tr>
+            <tr><td>Global</td><td>Address international healthcare challenges</td><td>Scientific leader or global health expert</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note teal">The highest social contribution does not necessarily come from the highest job title. A clinical pharmacist, researcher, or quality specialist can create substantial value without holding an executive position.</div>
+    </section>
+
+    <!-- 16 -->
+    <section id="s16" class="card">
+      <div class="section-head"><span class="sec-num">16</span><h2>Authoritative Sources for Further Career Research</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>What You Can Learn</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://pharmd.ucsf.edu/about/career-opportunities" target="_blank" rel="noopener">UCSF Pharmacy Career Opportunities</a></td><td>Clinical and industrial pharmacy careers</td></tr>
+            <tr><td><a href="https://pharmacy.unc.edu/" target="_blank" rel="noopener">UNC School of Pharmacy</a></td><td>Pharmacy education and professional pathways</td></tr>
+            <tr><td><a href="https://www.bls.gov/ooh/healthcare/pharmacists.htm" target="_blank" rel="noopener">US Bureau of Labor Statistics</a></td><td>Pharmacist responsibilities, salaries, and employment</td></tr>
+            <tr><td><a href="https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process" target="_blank" rel="noopener">US FDA</a></td><td>Pharmaceutical development lifecycle</td></tr>
+            <tr><td><a href="https://www.raps.org/career-and-resources/regulatory-affairs-career-guide.html" target="_blank" rel="noopener">RAPS Regulatory Career Guide</a></td><td>Regulatory affairs roles and qualifications</td></tr>
+            <tr><td><a href="https://www.ispor.org/about/our-mission/strategic-plan/he-or" target="_blank" rel="noopener">ISPOR</a></td><td>Health economics and outcomes research</td></tr>
+            <tr><td><a href="https://www.embl.org/about/info/embl-fellows-career-service/info-resources/exploration/medical-affairs/" target="_blank" rel="noopener">EMBL Career Service</a></td><td>Medical affairs career pathways</td></tr>
+            <tr><td><a href="https://www.pci.gov.in/en/faqs/" target="_blank" rel="noopener">Pharmacy Council of India</a></td><td>Indian pharmacy qualifications and registration</td></tr>
+            <tr><td><a href="https://nabp.pharmacy/programs/foreign-pharmacy/" target="_blank" rel="noopener">NABP</a></td><td>US foreign pharmacist eligibility</td></tr>
+            <tr><td><a href="https://www.diaglobal.org/" target="_blank" rel="noopener">Drug Information Association</a></td><td>Clinical development and medical affairs</td></tr>
+            <tr><td><a href="https://www.careers.jnj.com/" target="_blank" rel="noopener">Johnson &amp; Johnson Careers</a></td><td>Actual pharmaceutical industry job descriptions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note amber"><strong>Research limitation:</strong> The 25 domains, 12 job levels, job descriptions, and career timelines are a synthesis of industry structures and professional resources. Not every individual job title has been independently verified against a live employer vacancy. Companies use different titles and qualification requirements.</div>
+    </section>
+
+    <!-- 17 -->
+    <section id="s17" class="card">
+      <div class="section-head"><span class="sec-num">17</span><h2>Recommended Educational Strategy</h2></div>
+      <p style="font-size:16px;font-weight:700;color:var(--primary-dark);margin-top:0;">Pharmaceutical science + AI and technology + Business and management</p>
+      <div style="display:flex;justify-content:center;margin:18px 0 22px;">
+        <svg viewBox="0 0 640 470" role="img" aria-label="Venn diagram showing the intersection of Pharmaceutical science, AI and technology, and Business and management forming Research, Operations, Digital health, and Healthcare innovation" style="width:100%;max-width:560px;height:auto;">
+          <circle cx="235" cy="175" r="155" fill="#4f86b8" fill-opacity="0.18" stroke="#3b7bb5" stroke-width="3" />
+          <circle cx="405" cy="175" r="155" fill="#2a9d8f" fill-opacity="0.18" stroke="#228c7e" stroke-width="3" />
+          <circle cx="320" cy="300" r="155" fill="#e0a448" fill-opacity="0.18" stroke="#d49330" stroke-width="3" />
+
+          <text x="165" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Pharmaceutical</text>
+          <text x="165" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">science</text>
+
+          <text x="475" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">AI and</text>
+          <text x="475" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">technology</text>
+
+          <text x="320" y="380" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Business and</text>
+          <text x="320" y="406" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">management</text>
+
+          <text x="320" y="112" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Research</text>
+          <text x="218" y="274" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Operations</text>
+          <text x="422" y="274" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Digital health</text>
+
+          <text x="320" y="216" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">Healthcare</text>
+          <text x="320" y="240" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">innovation</text>
+        </svg>
+      </div>
+      <p>Use the <strong>Indian B.Pharm curriculum</strong> to develop industrial pharmaceutical foundations, <strong>UNC's curriculum</strong> to strengthen clinical and pharmaceutical knowledge, and <strong>UCSF's curriculum</strong> to explore integrated science and research.</p>
+      <p>Alongside this, develop knowledge of statistics, data analysis, AI, economics, finance, and business management. Choose postgraduate education according to your actual career objective rather than accumulating degrees unnecessarily.</p>
+      <div class="note teal"><strong>Ultimate objective:</strong> Progress from <em>knowing pharmaceutical science</em> → <em>applying knowledge</em> → <em>solving business problems</em> → <em>improving healthcare outcomes</em> → <em>creating sustainable value for society</em>.</div>
+    </section>
+
+  </main>
+
+  <footer>
+    Global Pharmaceutical Industry: Career &amp; Business Problem-Solving Roadmap &bull; Clean self-contained HTML edition (print-friendly &amp; interactive)
+  </footer>
+
+  <script>
+    // 1. Problem table search
+    document.getElementById('problemSearch').addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('#problemTable tbody tr').forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // 2. All 25 domains data
+    const domains = [
+      {
+        id: 1, title: "Drug discovery and research",
+        problem: "Existing treatments are insufficient, ineffective or unsuitable for some patients.",
+        knowledge: "Medicinal chemistry, molecular biology, pharmacology, biochemistry, biotechnology, bioinformatics and research methodology.",
+        kpis: "Research milestones, reproducibility, promising research candidates and programme success rates.",
+        social: "New therapeutic options for patients with unmet medical needs.",
+        note: "Additional education: M.Pharm, MS or PhD is frequently required for independent scientific leadership.",
+        roles: [
+          ["Beginner","Research Intern","Supports supervised research activities"],
+          ["Entry","Research Assistant","Collects and analyses scientific data"],
+          ["Junior","Research Associate","Conducts assigned research studies"],
+          ["Intermediate","Scientist I / II","Designs and evaluates experiments"],
+          ["Senior","Senior Scientist","Leads scientific investigations"],
+          ["Expert","Principal Scientist","Resolves complex research problems"],
+          ["Management","Research Manager","Manages research teams and resources"],
+          ["Leadership","Director of Drug Discovery","Directs discovery programmes"],
+          ["Executive","VP of Research","Oversees research investments"],
+          ["Top level","Chief Scientific Officer (CSO)","Determines corporate scientific strategy"]
+        ]
+      },
+      {
+        id: 2, title: "Formulation research and development",
+        problem: "A promising pharmaceutical compound may not translate into a stable, effective and commercially viable medicine.",
+        knowledge: "Pharmaceutics, physical pharmacy, biopharmaceutics, pharmaceutical analysis and drug delivery systems.",
+        kpis: "Product stability, development time, reproducibility and commercial readiness.",
+        social: "Medicines that are more convenient, reliable and accessible.",
+        roles: [
+          ["Beginner","Formulation Trainee","Learns formulation principles"],
+          ["Entry","R&D Associate","Supports product development studies"],
+          ["Intermediate","Formulation Scientist","Evaluates dosage-form performance"],
+          ["Senior","Senior Formulation Scientist","Resolves product development challenges"],
+          ["Expert","Principal Formulation Scientist","Leads advanced delivery research"],
+          ["Management","Formulation R&D Manager","Manages development programmes"],
+          ["Leadership","Director of Pharmaceutical Development","Oversees product development"],
+          ["Top level","VP of Pharmaceutical Development","Directs development strategy"]
+        ]
+      },
+      {
+        id: 3, title: "Clinical research",
+        problem: "Companies must establish whether proposed treatments provide meaningful benefits with acceptable risks.",
+        kpis: "Study completion, participant retention, data integrity, regulatory compliance and budget performance.",
+        social: "Reliable evidence that helps healthcare professionals make better decisions.",
+        roles: [
+          ["Beginner","Clinical Research Intern","Learns clinical research documentation"],
+          ["Entry","Clinical Trial Assistant (CTA)","Coordinates study records"],
+          ["Junior","Clinical Research Coordinator (CRC)","Supports clinical study sites"],
+          ["Intermediate","Clinical Research Associate (CRA)","Monitors study compliance and data quality"],
+          ["Senior","Senior CRA","Oversees complex clinical studies"],
+          ["Management","Clinical Trial Manager","Manages timelines, resources and study operations"],
+          ["Leadership","Clinical Operations Director","Oversees multiple trials"],
+          ["Executive","VP of Clinical Development","Directs clinical development programmes"],
+          ["Top level","Chief Development Officer","Leads development strategy"]
+        ]
+      },
+      {
+        id: 4, title: "Toxicology and nonclinical safety",
+        problem: "Potential safety risks must be understood before new healthcare products progress through development.",
+        kpis: "Completeness of safety assessments, research quality and risk identification.",
+        social: "Protection of patients and research participants.",
+        roles: [
+          ["Entry","Toxicology Research Assistant","Supports safety data collection"],
+          ["Junior","Toxicology Associate","Evaluates research findings"],
+          ["Intermediate","Toxicologist","Assesses potential safety concerns"],
+          ["Senior","Senior Toxicologist","Interprets complex safety evidence"],
+          ["Expert","Principal Toxicologist","Leads scientific risk assessment"],
+          ["Leadership","Director of Nonclinical Safety","Oversees safety research"],
+          ["Top level","Global Head of Safety Sciences","Determines nonclinical safety strategy"]
+        ]
+      },
+      {
+        id: 5, title: "Regulatory affairs",
+        problem: "A pharmaceutical company cannot legally commercialise a medicine in a regulated market without meeting the applicable requirements.",
+        knowledge: "FDA, EMA, CDSCO, ICH guidelines, pharmaceutical law, scientific documentation and regulatory strategy.",
+        kpis: "Submission quality, approval timelines, compliance and regulatory commitments.",
+        social: "Ensuring medicines meet appropriate standards before reaching patients.",
+        roles: [
+          ["Beginner","Regulatory Affairs Intern","Learns regulatory documentation"],
+          ["Entry","Regulatory Affairs Associate","Prepares submission records"],
+          ["Intermediate","Regulatory Affairs Specialist","Coordinates regulatory applications"],
+          ["Senior","Senior Regulatory Specialist","Manages complex submissions"],
+          ["Management","Regulatory Affairs Manager","Develops submission strategies"],
+          ["Leadership","Regulatory Affairs Director","Oversees regional approvals"],
+          ["Executive","VP of Regulatory Affairs","Leads international regulatory strategy"],
+          ["Top level","Chief Regulatory Officer / Global Head","Oversees enterprise regulatory compliance"]
+        ]
+      },
+      {
+        id: 6, title: "Quality control (QC)",
+        problem: "Pharmaceutical products may fail to meet required specifications.",
+        kpis: "Testing accuracy, laboratory turnaround time, specification compliance and investigation quality.",
+        social: "Preventing substandard products from reaching patients.",
+        note: "Degree suitability: Indian B.Pharm and M.Pharm are particularly relevant for this field.",
+        roles: [
+          ["Beginner","QC Trainee","Learns laboratory quality procedures"],
+          ["Entry","QC Analyst","Evaluates product quality"],
+          ["Intermediate","QC Officer","Reviews laboratory results"],
+          ["Senior","Senior QC Analyst","Investigates quality deviations"],
+          ["Management","QC Manager","Manages testing laboratories"],
+          ["Leadership","Head of Quality Control","Oversees laboratory quality systems"],
+          ["Top level","Global QC Director","Establishes multinational QC standards"]
+        ]
+      },
+      {
+        id: 7, title: "Quality assurance (QA)",
+        problem: "Repeated process failures can cause product recalls, regulatory action, financial losses and harm to patients.",
+        kpis: "Audit findings, repeat deviations, corrective action effectiveness and compliance performance.",
+        social: "Consistent, trustworthy pharmaceutical products.",
+        note: "QC vs QA: QC detects product defects. QA builds systems designed to prevent those defects.",
+        roles: [
+          ["Beginner","QA Trainee","Learns quality documentation"],
+          ["Entry","QA Executive","Reviews compliance records"],
+          ["Intermediate","QA Specialist","Investigates process deviations"],
+          ["Senior","Senior QA Specialist","Leads corrective action programmes"],
+          ["Management","QA Manager","Maintains quality management systems"],
+          ["Leadership","Quality Assurance Director","Oversees site quality compliance"],
+          ["Executive","VP of Quality","Directs global quality systems"],
+          ["Top level","Chief Quality Officer","Establishes corporate quality culture"]
+        ]
+      },
+      {
+        id: 8, title: "Pharmaceutical manufacturing and operations",
+        problem: "Companies must produce sufficient quantities of medicines while maintaining quality and controlling costs.",
+        kpis: "Production yield, capacity utilisation, waste, cost per unit, quality and delivery performance.",
+        social: "Reliable and affordable medicine availability.",
+        note: "US Bureau of Labor Statistics identifies operational efficiency, staffing, budgets, safety and production quality as central responsibilities.",
+        roles: [
+          ["Beginner","Production Trainee","Learns supervised production operations"],
+          ["Entry","Production Officer","Coordinates production activities"],
+          ["Intermediate","Production Executive","Manages operational schedules"],
+          ["Senior","Production Supervisor","Supervises production teams"],
+          ["Management","Production Manager","Manages efficiency and output"],
+          ["Leadership","Plant Head","Oversees an entire facility"],
+          ["Executive","VP of Manufacturing","Oversees multiple manufacturing sites"],
+          ["Top level","Chief Operating Officer (COO)","Leads enterprise operations"]
+        ]
+      },
+      {
+        id: 9, title: "Technology transfer and process development",
+        problem: "A product developed at research scale must be transferred successfully into commercial manufacturing.",
+        kpis: "Transfer success, manufacturing consistency, project timelines and operational reliability.",
+        social: "Expanding the availability of healthcare products.",
+        roles: [
+          ["Entry","Technology Transfer Associate","Supports technical documentation"],
+          ["Junior","Process Development Associate","Evaluates process performance"],
+          ["Intermediate","MSAT Specialist","Supports manufacturing science and technology"],
+          ["Senior","Technology Transfer Lead","Coordinates product transfers"],
+          ["Management","MSAT Manager","Manages technical manufacturing support"],
+          ["Leadership","Director of Technology Transfer","Oversees cross-site programmes"],
+          ["Top level","Global Head of Technical Operations","Leads technical manufacturing strategy"]
+        ]
+      },
+      {
+        id: 10, title: "Pharmacovigilance and drug safety",
+        problem: "Safety concerns may emerge after medicines enter widespread clinical use.",
+        kpis: "Reporting timeliness, data quality, signal assessment and compliance.",
+        social: "Early recognition of medication safety concerns and better protection of patients.",
+        roles: [
+          ["Beginner","Pharmacovigilance Trainee","Learns safety reporting systems"],
+          ["Entry","Drug Safety Associate","Reviews reported safety information"],
+          ["Intermediate","Safety Specialist","Evaluates safety data"],
+          ["Senior","Safety Scientist","Investigates emerging safety signals"],
+          ["Management","Pharmacovigilance Manager","Oversees safety reporting programmes"],
+          ["Leadership","Drug Safety Director","Leads safety assessment strategy"],
+          ["Executive","VP of Global Patient Safety","Oversees multinational safety operations"],
+          ["Top level","Global Head of Pharmacovigilance","Directs enterprise safety governance"]
+        ]
+      },
+      {
+        id: 11, title: "Clinical and hospital pharmacy",
+        problem: "Medication errors, inappropriate treatments and inadequate medication management can worsen patient outcomes.",
+        knowledge: "Specialisations: Oncology, cardiology, infectious diseases, paediatrics, geriatrics, critical care, neurology and ambulatory care.",
+        kpis: "Medication safety, patient outcomes, service quality and appropriate healthcare expenditure.",
+        social: "Direct improvements in patient care.",
+        note: "Best degree alignment: US Pharm.D. or an appropriate clinical pharmacy qualification with required local registration, licensing and specialist training.",
+        roles: [
+          ["Beginner","Pharmacy Intern","Learns supervised patient care"],
+          ["Entry","Staff Pharmacist","Provides medication-related services"],
+          ["Training","Pharmacy Resident","Develops advanced clinical competencies"],
+          ["Specialist","Clinical Pharmacist","Supports healthcare teams with medication expertise"],
+          ["Senior","Clinical Pharmacy Specialist","Provides specialised patient care"],
+          ["Management","Clinical Pharmacy Manager","Oversees clinical pharmacy services"],
+          ["Leadership","Director of Pharmacy","Manages hospital pharmacy operations"],
+          ["Top level","Chief Pharmacy Officer","Leads health-system pharmacy strategy"]
+        ]
+      },
+      {
+        id: 12, title: "Community and retail pharmacy",
+        problem: "Patients need convenient access to qualified medication-related healthcare services.",
+        kpis: "Patient satisfaction, service accuracy, inventory availability and compliance.",
+        social: "Accessible community healthcare.",
+        roles: [
+          ["Beginner","Pharmacy Intern","Supports supervised services"],
+          ["Entry","Community Pharmacist","Provides professional pharmacy services"],
+          ["Senior","Senior Pharmacist","Coordinates pharmacy activities"],
+          ["Management","Pharmacy Manager","Manages staff, inventory and service quality"],
+          ["Leadership","Regional Pharmacy Manager","Oversees multiple pharmacies"],
+          ["Executive","Director of Pharmacy Operations","Leads pharmacy networks"],
+          ["Top level","Chief Pharmacy Officer / CEO","Directs healthcare retail strategy"]
+        ]
+      },
+      {
+        id: 13, title: "Medical affairs",
+        problem: "Healthcare professionals need accurate, balanced scientific information about treatments, clinical evidence and emerging research.",
+        kpis: "Scientific communication quality, evidence gaps addressed, medical programme effectiveness and compliance.",
+        social: "Better-informed healthcare professionals and evidence-based clinical decisions.",
+        note: "Some medical director and CMO positions require a medical degree rather than a pharmacy degree.",
+        roles: [
+          ["Beginner","Medical Affairs Intern","Supports scientific communication"],
+          ["Entry","Medical Information Associate","Reviews medical information requests"],
+          ["Specialist","Medical Science Liaison (MSL)","Exchanges scientific evidence with healthcare experts"],
+          ["Senior","Senior MSL","Leads complex scientific engagements"],
+          ["Management","Medical Affairs Manager","Coordinates medical programmes"],
+          ["Leadership","Medical Affairs Director","Develops therapeutic-area strategy"],
+          ["Executive","VP of Medical Affairs","Leads global medical affairs"],
+          ["Top level","Chief Medical Officer","Oversees corporate medical strategy"]
+        ]
+      },
+      {
+        id: 14, title: "Medical writing and scientific communication",
+        problem: "Complex scientific information must be converted into accurate and understandable documents.",
+        kpis: "Scientific accuracy, documentation quality, review timelines and publication quality.",
+        social: "Accessible and reliable healthcare information.",
+        roles: [
+          ["Beginner","Medical Writing Intern","Supports literature research"],
+          ["Entry","Associate Medical Writer","Prepares scientific documents"],
+          ["Intermediate","Medical Writer","Develops clinical and regulatory content"],
+          ["Senior","Senior Medical Writer","Handles complex scientific reports"],
+          ["Expert","Principal Medical Writer","Establishes scientific writing standards"],
+          ["Management","Medical Writing Manager","Manages writing projects"],
+          ["Leadership","Medical Communications Director","Leads scientific communication"],
+          ["Top level","Global Head of Medical Communications","Oversees communication strategy"]
+        ]
+      },
+      {
+        id: 15, title: "Health economics and outcomes research (HEOR)",
+        problem: "A treatment may be clinically effective, but healthcare systems must determine whether its benefits justify its costs.",
+        knowledge: "Economics, statistics, epidemiology, healthcare policy, real-world evidence and economic modelling.",
+        kpis: "Quality of economic evidence, budget impact assessments and healthcare outcomes.",
+        social: "More effective allocation of limited healthcare resources.",
+        roles: [
+          ["Beginner","HEOR Intern","Supports economic research"],
+          ["Entry","HEOR Analyst","Analyses healthcare costs and outcomes"],
+          ["Intermediate","Health Economist","Evaluates economic value"],
+          ["Specialist","Outcomes Research Scientist","Studies treatment outcomes"],
+          ["Senior","Senior HEOR Scientist","Develops complex evidence assessments"],
+          ["Management","HEOR Manager","Manages economic research projects"],
+          ["Leadership","HEOR Director","Develops healthcare value strategies"],
+          ["Top level","Global Head of HEOR","Leads global economic evidence strategy"]
+        ]
+      },
+      {
+        id: 16, title: "Market access and reimbursement",
+        problem: "An approved medicine may still be inaccessible because patients cannot afford it or insurance programmes do not cover it.",
+        kpis: "Patient access, reimbursement coverage, affordability and sustainable revenue.",
+        social: "Reducing financial barriers to healthcare.",
+        roles: [
+          ["Entry","Market Access Analyst","Studies healthcare coverage"],
+          ["Junior","Reimbursement Specialist","Evaluates reimbursement requirements"],
+          ["Intermediate","Pricing Analyst","Analyses pricing and affordability"],
+          ["Management","Market Access Manager","Develops patient access strategies"],
+          ["Senior","Senior Pricing Manager","Coordinates pricing decisions"],
+          ["Leadership","Market Access Director","Leads regional access programmes"],
+          ["Executive","VP of Market Access","Manages international access strategy"],
+          ["Top level","Global Head of Pricing and Access","Leads enterprise access policy"]
+        ]
+      },
+      {
+        id: 17, title: "Pharmaceutical supply chain and logistics",
+        problem: "Medicines may be unavailable where patients need them, while other locations experience excess inventory and wastage.",
+        kpis: "Stock availability, inventory turnover, delivery reliability, expiry losses and logistics costs.",
+        social: "Fewer medicine shortages and reduced wastage.",
+        roles: [
+          ["Entry","Supply Chain Associate","Tracks inventory and distribution"],
+          ["Junior","Inventory Analyst","Evaluates stock requirements"],
+          ["Intermediate","Demand Planner","Forecasts product requirements"],
+          ["Specialist","Procurement Specialist","Coordinates supplier relationships"],
+          ["Management","Supply Chain Manager","Manages distribution operations"],
+          ["Leadership","Supply Chain Director","Designs distribution networks"],
+          ["Executive","VP of Supply Chain","Leads global supply operations"],
+          ["Top level","Chief Supply Chain Officer","Determines enterprise supply strategy"]
+        ]
+      },
+      {
+        id: 18, title: "Pharmaceutical business analytics and data science",
+        problem: "Pharmaceutical companies generate large amounts of data but may struggle to convert it into useful decisions.",
+        knowledge: "Excel, SQL, Python, R, Power BI, statistics, data privacy and machine learning.",
+        kpis: "Forecast accuracy, decision quality, data reliability and operational improvements.",
+        social: "Better healthcare planning and resource allocation.",
+        roles: [
+          ["Beginner","Data Analyst Intern","Learns data interpretation"],
+          ["Entry","Healthcare Data Analyst","Analyses healthcare information"],
+          ["Junior","Pharmaceutical Business Analyst","Identifies business performance gaps"],
+          ["Intermediate","Business Intelligence Analyst","Develops decision-support dashboards"],
+          ["Specialist","Healthcare Data Scientist","Develops analytical models"],
+          ["Senior","Senior Data Scientist","Solves complex analytical problems"],
+          ["Management","Analytics Manager","Leads analytical projects"],
+          ["Leadership","Director of Data Science","Develops enterprise analytics"],
+          ["Top level","Chief Data Officer","Establishes data strategy and governance"]
+        ]
+      },
+      {
+        id: 19, title: "Pharmaceutical sales and marketing",
+        problem: "Healthcare professionals and institutions need appropriate product information, while companies need commercially sustainable operations.",
+        kpis: "Sustainable revenue, market performance, customer satisfaction and promotional compliance.",
+        social: "Responsible communication about available treatments.",
+        note: "Marketing must remain scientifically accurate and must not encourage inappropriate prescribing or medicine use.",
+        roles: [
+          ["Entry","Medical Representative","Communicates approved product information"],
+          ["Junior","Territory Business Executive","Manages territory activities"],
+          ["Intermediate","Area Sales Manager","Supervises regional sales teams"],
+          ["Specialist","Product Executive","Supports product strategy"],
+          ["Management","Product Manager","Manages product positioning and performance"],
+          ["Senior","Group Product Manager","Oversees multiple products"],
+          ["Leadership","Marketing Director","Leads commercial strategy"],
+          ["Executive","VP of Sales and Marketing","Oversees commercial operations"],
+          ["Top level","Chief Commercial Officer","Directs enterprise commercial strategy"]
+        ]
+      },
+      {
+        id: 20, title: "Business development, licensing and corporate strategy",
+        problem: "Pharmaceutical companies need to identify new growth opportunities, technologies, partnerships and markets.",
+        knowledge: "MBA-level finance, intellectual property, market research, negotiation and strategic management.",
+        kpis: "Partnership value, portfolio growth, investment performance and successful collaborations.",
+        social: "Connecting scientific innovations with organisations capable of bringing them to patients.",
+        roles: [
+          ["Entry","Business Development Analyst","Researches market opportunities"],
+          ["Junior","Business Development Executive","Supports commercial partnerships"],
+          ["Intermediate","Licensing Specialist","Evaluates licensing opportunities"],
+          ["Specialist","Alliance Manager","Manages strategic collaborations"],
+          ["Management","Business Development Manager","Evaluates expansion opportunities"],
+          ["Leadership","Corporate Strategy Director","Develops corporate growth plans"],
+          ["Executive","VP of Business Development","Oversees strategic transactions"],
+          ["Top level","Chief Business Officer","Leads corporate growth strategy"]
+        ]
+      },
+      {
+        id: 21, title: "Pharmacy informatics and digital healthcare",
+        problem: "Disconnected healthcare systems, inaccurate records and inefficient workflows can lead to errors and unnecessary costs.",
+        knowledge: "Healthcare software, electronic health records, interoperability, databases, cybersecurity, AI and product management.",
+        kpis: "Workflow efficiency, data quality, system reliability and medication safety.",
+        social: "More efficient and safer healthcare delivery.",
+        roles: [
+          ["Entry","Healthcare IT Analyst","Supports healthcare software"],
+          ["Junior","Pharmacy Informatics Analyst","Evaluates pharmacy workflows"],
+          ["Intermediate","Clinical Informatics Specialist","Integrates clinical knowledge with technology"],
+          ["Specialist","Digital Health Product Manager","Develops healthcare technology products"],
+          ["Senior","Informatics Pharmacist","Improves medication information systems"],
+          ["Management","Clinical Informatics Manager","Leads digital transformation projects"],
+          ["Leadership","Director of Digital Health","Manages digital healthcare strategy"],
+          ["Top level","Chief Digital Officer","Oversees enterprise technology transformation"]
+        ]
+      },
+      {
+        id: 22, title: "Precision medicine, pharmacogenomics and computational research",
+        problem: "Patients with the same disease may respond differently to the same treatment.",
+        knowledge: "Genetics, molecular biology, programming, statistics, computational biology and advanced research.",
+        social: "Developing more personalised healthcare approaches.",
+        note: "Advanced scientific positions generally require an MS, PhD or equivalent research experience.",
+        roles: [
+          ["Beginner","Bioinformatics Intern","Learns computational research"],
+          ["Entry","Genomics Research Associate","Analyses biological information"],
+          ["Intermediate","Bioinformatics Scientist","Interprets complex biological data"],
+          ["Specialist","Pharmacogenomics Scientist","Studies genetic influences on treatment response"],
+          ["Senior","Computational Biology Scientist","Develops advanced scientific models"],
+          ["Expert","Principal Scientist","Leads precision medicine research"],
+          ["Leadership","Director of Precision Medicine","Directs personalised healthcare programmes"],
+          ["Top level","Global Head of Precision Medicine","Leads strategic research initiatives"]
+        ]
+      },
+      {
+        id: 23, title: "Public health and government healthcare",
+        problem: "Large populations face unequal healthcare access, medicine shortages and preventable health problems.",
+        knowledge: "MPH, epidemiology, public policy or healthcare administration. Organisations: Government health departments, WHO, UNICEF, nonprofits.",
+        kpis: "Healthcare coverage, equity, programme effectiveness and population health outcomes.",
+        roles: [
+          ["Beginner","Public Health Intern","Supports community health research"],
+          ["Entry","Public Health Associate","Coordinates health programmes"],
+          ["Intermediate","Public Health Pharmacist","Supports population-level medication services"],
+          ["Specialist","Health Policy Analyst","Evaluates healthcare policies"],
+          ["Specialist","Epidemiologist","Studies population health trends"],
+          ["Management","Public Health Programme Manager","Oversees health initiatives"],
+          ["Leadership","Health Policy Director","Develops population healthcare strategies"],
+          ["Top level","Senior Public Health Adviser","Advises institutions and governments"]
+        ]
+      },
+      {
+        id: 24, title: "Academic teaching and pharmaceutical research",
+        problem: "Healthcare institutions and pharmaceutical companies require trained professionals and continuous scientific innovation.",
+        kpis: "Research quality, student development, research funding and scientific innovation.",
+        social: "Educating future professionals and advancing human knowledge.",
+        roles: [
+          ["Beginner","Research Intern","Learns research methods"],
+          ["Entry","Research Assistant","Supports academic research"],
+          ["Training","Doctoral Researcher","Conducts specialised research"],
+          ["Intermediate","Postdoctoral Researcher","Develops advanced scientific expertise"],
+          ["Faculty","Assistant Professor","Teaches and conducts research"],
+          ["Senior","Associate Professor","Leads academic programmes"],
+          ["Expert","Professor","Leads research and education"],
+          ["Leadership","Head of Department","Manages academic departments"],
+          ["Executive","Dean of Pharmacy","Oversees pharmacy education"],
+          ["Top level","Distinguished Professor / Research Institute Director","Leads major scientific initiatives"]
+        ]
+      },
+      {
+        id: 25, title: "Healthcare consulting and entrepreneurship",
+        problem: "Healthcare organisations face scientific, operational, commercial, financial and technological challenges that require multidisciplinary solutions.",
+        knowledge: "Business strategy, economics, finance, operations, communication, technology and healthcare regulations.",
+        social: "Developing scalable solutions to healthcare problems.",
+        note: "Entrepreneurship areas: Healthcare software, pharmaceutical analytics, scientific education, healthcare logistics, regulatory consulting and patient-support technology.",
+        roles: [
+          ["Beginner","Consulting Intern","Supports industry research"],
+          ["Entry","Healthcare Consulting Analyst","Analyses business problems"],
+          ["Junior","Associate Consultant","Develops evidence-based recommendations"],
+          ["Intermediate","Healthcare Consultant","Solves client business challenges"],
+          ["Senior","Senior Consultant","Leads complex projects"],
+          ["Management","Engagement Manager","Manages consulting teams"],
+          ["Leadership","Principal Consultant","Leads strategic client engagements"],
+          ["Executive","Consulting Partner","Oversees consulting business"],
+          ["Top level","Managing Partner / Founder / CEO","Leads business strategy and innovation"]
+        ]
+      }
+    ];
+
+    const container = document.getElementById('domainsContainer');
+    domains.forEach((d, idx) => {
+      const det = document.createElement('details');
+      det.className = 'domain';
+      if (idx < 2) det.open = true;
+      const rowsHtml = d.roles.map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('');
+      const meta = [];
+      if (d.knowledge) meta.push(`<div class="meta-box"><strong>Knowledge / Scope</strong>${d.knowledge}</div>`);
+      if (d.kpis) meta.push(`<div class="meta-box"><strong>Business KPIs</strong>${d.kpis}</div>`);
+      if (d.social) meta.push(`<div class="meta-box"><strong>Social Contribution</strong>${d.social}</div>`);
+      det.innerHTML = `
+        <summary>
+          <span><span class="domain-id">D${d.id}</span>${d.title}</span>
+          <span class="chevron">▶</span>
+        </summary>
+        <div class="domain-body">
+          <p style="margin-top:0;"><strong>Business problem:</strong> ${d.problem}</p>
+          <div class="table-wrap"><table><thead><tr><th>Career Stage</th><th>Job Title</th><th>Job Description</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+          ${meta.length ? `<div class="domain-meta">${meta.join('')}</div>` : ''}
+          ${d.note ? `<div class="note" style="margin-bottom:0;">${d.note}</div>` : ''}
+        </div>
+      `;
+      container.appendChild(det);
+    });
+
+    document.getElementById('expandAllBtn').onclick = () => document.querySelectorAll('details.domain').forEach(d => d.open = true);
+    document.getElementById('collapseAllBtn').onclick = () => document.querySelectorAll('details.domain').forEach(d => d.open = false);
+    document.getElementById('domainSearch').addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('details.domain').forEach(d => {
+        const match = d.textContent.toLowerCase().includes(q);
+        d.style.display = match ? '' : 'none';
+        if (q && match) d.open = true;
+      });
+    });
+
+    // 3. Alignment table bars
+    const alignment = [
+      ["Clinical pharmacy",5,2],["Hospital pharmacy",5,3],["Pharmaceutical manufacturing",2,5],
+      ["Quality control",2,5],["Quality assurance",3,5],["Formulation science",3,4],
+      ["Regulatory affairs",4,4],["Clinical research",5,3],["Medical affairs",5,3],
+      ["Pharmacovigilance",5,4],["Health economics",4,2],["Pharmaceutical marketing",3,4],
+      ["Drug discovery foundations",3,3],["Patient counselling",5,2]
+    ];
+    const alignBody = document.querySelector('#alignmentTable tbody');
+    alignBody.innerHTML = alignment.map(([area, usa, ind]) => `
+      <tr>
+        <td><strong>${area}</strong></td>
+        <td><div class="rating-bar-wrap"><div class="rating-track"><div class="rating-fill usa" style="width:${usa*20}%"></div></div><span class="rating-num">${usa}/5</span></div></td>
+        <td><div class="rating-bar-wrap"><div class="rating-track"><div class="rating-fill india" style="width:${ind*20}%"></div></div><span class="rating-num">${ind}/5</span></div></td>
+      </tr>
+    `).join('');
+
+    // 4. Interactive calculator
+    const fmtUSD = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(n));
+    function updateCalc() {
+      const units = Math.max(0, Number(document.getElementById('calcUnits').value) || 0);
+      const cost = Math.max(0, Number(document.getElementById('calcCost').value) || 0);
+      const curRate = Number(document.getElementById('calcCurrentRate').value);
+      const impRate = Number(document.getElementById('calcImprovedRate').value);
+      const impl = Math.max(0, Number(document.getElementById('calcImplCost').value) || 0);
+
+      document.getElementById('lblCurrentRate').textContent = curRate + '%';
+      document.getElementById('lblImprovedRate').textContent = impRate + '%';
+
+      const curLoss = units * (curRate / 100) * cost;
+      const impLoss = units * (impRate / 100) * cost;
+      const gross = curLoss - impLoss;
+      const net = gross - impl;
+
+      document.getElementById('outCurrentLoss').textContent = fmtUSD(curLoss);
+      document.getElementById('outImprovedLoss').textContent = fmtUSD(impLoss);
+      document.getElementById('outGrossSavings').textContent = fmtUSD(gross);
+      document.getElementById('outNetSavings').textContent = fmtUSD(net);
+    }
+    ['calcUnits','calcCost','calcCurrentRate','calcImprovedRate','calcImplCost'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalc);
+    });
+    updateCalc();
+
+    // 5. Interactive Career Interest Finder
+    const interests = [
+      {
+        name: "Scientific research and innovation",
+        progression: "Research Associate → Scientist → Principal Scientist → Scientific Fellow / CSO",
+        pathway: "B.Pharm or BSPS → MS/M.Pharm → PhD",
+        impact: "Develop new healthcare innovations and scientific knowledge."
+      },
+      {
+        name: "Patient care and clinical science",
+        progression: "Pharmacy Intern → Clinical Pharmacist → Specialist → Director of Pharmacy / CPO",
+        pathway: "Pre-Pharmacy / B.Pharm → Pharm.D. → Residency / Specialisation",
+        impact: "Directly improve medication safety and patient outcomes."
+      },
+      {
+        name: "Manufacturing and operations",
+        progression: "Production / QC Trainee → Officer → Manager → Plant Head → COO",
+        pathway: "B.Pharm / BSPS → M.Pharm or Industrial Operations Management",
+        impact: "Deliver reliable, consistent, and affordable medicines at scale."
+      },
+      {
+        name: "Business and corporate leadership",
+        progression: "Analyst / Representative → Product or BD Manager → Director → VP → CBO / CEO",
+        pathway: "B.Pharm / BSPS / Pharm.D. → MBA or Healthcare Strategy",
+        impact: "Connect scientific innovations with sustainable healthcare businesses."
+      },
+      {
+        name: "Artificial intelligence and technology",
+        progression: "Data / IT Analyst → Data Scientist / Informatics Specialist → Director → CDO",
+        pathway: "B.Pharm / BSPS → MS Data Science, Bioinformatics or Health Informatics",
+        impact: "Modernise healthcare workflows, forecasting, and drug discovery."
+      },
+      {
+        name: "Regulation and patient safety",
+        progression: "RA / PV Associate → Specialist → Manager → Director → Global Head / CRO",
+        pathway: "B.Pharm / Pharm.D. → Regulatory Affairs / Pharmacovigilance specialisation",
+        impact: "Ensure medicines meet safety, efficacy, and compliance standards."
+      },
+      {
+        name: "Public health and affordability",
+        progression: "Public Health / HEOR Analyst → Policy or Access Manager → Director → Global Adviser",
+        pathway: "B.Pharm / Pharm.D. → MPH, Health Economics or Policy",
+        impact: "Improve healthcare equity, access, and population-level outcomes."
+      }
+    ];
+    const pillsEl = document.getElementById('interestPills');
+    const outEl = document.getElementById('interestOutput');
+    function selectInterest(i) {
+      const it = interests[i];
+      document.querySelectorAll('.interest-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      outEl.innerHTML = `
+        <h4>${it.name}</h4>
+        <div class="interest-grid">
+          <div class="interest-box"><strong>Career Progression</strong>${it.progression}</div>
+          <div class="interest-box"><strong>Suggested Educational Pathway</strong>${it.pathway}</div>
+          <div class="interest-box"><strong>Contribution to Society</strong>${it.impact}</div>
+        </div>
+      `;
+    }
+    interests.forEach((it, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'interest-btn';
+      btn.textContent = it.name;
+      btn.onclick = () => selectInterest(idx);
+      pillsEl.appendChild(btn);
+    });
+    selectInterest(0);
+
+    // 6. Seven-dimensional skill framework radar chart (SVG)
+    (function () {
+      const svg = document.getElementById('skillRadarSvg');
+      if (!svg) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const el = (tag, attrs, text) => {
+        const node = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const cx = 300, cy = 215, R = 148, rings = 5;
+      const labels = ['Science', 'Clinical', 'Technology', 'Business', 'Regulation', 'Leadership', 'Research'];
+      const n = labels.length;
+      const pt = (i, r) => {
+        const angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+      };
+      for (let ring = 1; ring <= rings; ring++) {
+        const r = (R * ring) / rings;
+        const pts = labels.map((_, i) => pt(i, r).join(',')).join(' ');
+        svg.appendChild(el('polygon', {
+          points: pts,
+          fill: 'none',
+          stroke: '#cbd5e1',
+          'stroke-width': ring === rings ? '1.6' : '1.2'
+        }));
+      }
+      labels.forEach((_, i) => {
+        const [x, y] = pt(i, R);
+        svg.appendChild(el('line', {
+          x1: cx, y1: cy, x2: x, y2: y,
+          stroke: '#cbd5e1',
+          'stroke-width': '1.2'
+        }));
+      });
+      const valRatio = 0.9;
+      const dataPts = labels.map((_, i) => pt(i, R * valRatio).join(',')).join(' ');
+      svg.appendChild(el('polygon', {
+        points: dataPts,
+        fill: '#2b83b5',
+        'fill-opacity': '0.18',
+        stroke: '#2b83b5',
+        'stroke-width': '3',
+        'stroke-linejoin': 'round'
+      }));
+      svg.appendChild(el('circle', { cx, cy, r: 2.5, fill: '#64748b' }));
+      const labelOffsets = [
+        [0, -28, 'middle'],
+        [22, -6, 'start'],
+        [20, 14, 'start'],
+        [8, 28, 'middle'],
+        [-8, 28, 'middle'],
+        [-20, 14, 'end'],
+        [-22, -6, 'end']
+      ];
+      labels.forEach((lbl, i) => {
+        const [x, y] = pt(i, R);
+        const [dx, dy, anchor] = labelOffsets[i];
+        svg.appendChild(el('text', {
+          x: x + dx,
+          y: y + dy,
+          'text-anchor': anchor,
+          'font-size': '16',
+          'font-weight': '700',
+          fill: '#0f172a'
+        }, lbl));
+      });
+    })();
+  </script>
+  <script>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (/\.md($|#)/i.test(href) && window.parent && window.parent !== window) {
+        e.preventDefault();
+        var url = new URL(href, window.location.href);
+        window.parent.postMessage({
+          type: 'pharmacy-open-guide',
+          mdPath: decodeURIComponent(url.pathname),
+          title: (a.querySelector('strong') ? a.querySelector('strong').textContent : a.textContent || 'Pharmacy Guide').trim()
+        }, window.location.origin);
+      }
+    });
+  </script>
+</body>
+</html>

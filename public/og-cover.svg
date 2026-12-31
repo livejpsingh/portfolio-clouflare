@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 120) scale(420 300)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 510) scale(420 300)">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" stroke="#334155" stroke-width="2" fill="none"/>
+
+  <!-- Avatar badge -->
+  <rect x="92" y="106" width="88" height="88" rx="22" fill="url(#accent)"/>
+  <text x="136" y="164" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">JP</text>
+
+  <!-- Title -->
+  <text x="92" y="274" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1">Programmer Points by JP</text>
+  <text x="92" y="330" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="500">Jitendra Pratap Singh · Senior Full-Stack &amp; AI Forward Deployed Engineer</text>
+
+  <!-- Pillar chips -->
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">
+    <rect x="92" y="388" width="210" height="50" rx="25" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="197" y="420" text-anchor="middle" fill="#38bdf8">Java · Spring · Cloud</text>
+
+    <rect x="320" y="388" width="180" height="50" rx="25" fill="#8b5cf6" fill-opacity="0.16" stroke="#a78bfa" stroke-opacity="0.5"/>
+    <text x="410" y="420" text-anchor="middle" fill="#c4b5fd">AI / RAG / FDE</text>
+
+    <rect x="518" y="388" width="225" height="50" rx="25" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="630" y="420" text-anchor="middle" fill="#6ee7b7">Zero Trust · Cyber</text>
+
+    <rect x="761" y="388" width="250" height="50" rx="25" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="886" y="420" text-anchor="middle" fill="#fcd34d">Pharmacy · IP &amp; Law</text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="92" y="528" fill="#64748b" font-family="Consolas, monospace" font-size="22">https://portfolio-clouflare.livejpsingh.workers.dev/</text>
+</svg>
