@@ -6,7 +6,7 @@ A practical, United States-focused reference for a medical-device business combi
 
 ## Start here
 
-Open the [DeviceSafe local MVP](DeviceSafe-local-app.md) for run instructions and workflow coverage, or launch the [interactive UI](../medical-device-safety-compliance-ui.html) after starting its local server.
+Open the [DeviceSafe local MVP](DeviceSafe-local-app.md) for local architecture and workflow coverage notes.
 
 1. Read [Business and regulatory playbook](01-business-and-regulatory-playbook.md).
 2. Use the [lifecycle control map](02-lifecycle-controls.md) to assign owners and evidence.
